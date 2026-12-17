@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gemmes — galerie des variantes de The Lost Castle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Three.js 0.170 : CDN d'abord ; si une extension (adblock) ou le réseau le bloque, copie locale dans vendor/three
+     (même méthode que fable-5.2-medium). L'import map doit exister avant le premier module. -->
+<script>
+(async () => {
+  const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+  const LOCAL = new URL('vendor/three/', location.href).href;
+  let base = CDN;
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch(CDN + 'build/three.module.js', { method: 'HEAD', signal: ctl.signal });
+    clearTimeout(t);
+    if (!r.ok) throw 0;
+  } catch (e) { base = LOCAL; }
+  const map = document.createElement('script');
+  map.type = 'importmap';
+  map.textContent = JSON.stringify({ imports: { three: base + 'build/three.module.js', 'three/addons/': base + 'examples/jsm/' } });
+  document.head.appendChild(map);
+  const main = document.createElement('script');
+  main.type = 'module'; main.src = 'js/main.js';
+  document.head.appendChild(main);
+})();
+</script>
+</head>
+<body>
+  <div id="bravo-bg"></div>
+  <canvas id="gl"></canvas>
+  <div id="labels"></div>
+  <header id="title">
+    <h1>Gemmes</h1>
+    <p>Clique sur une gemme : effet de collecte, puis le « Bravo » de sa variante.</p>
+  </header>
+  <section id="bravo" aria-live="polite"></section>
+  <button id="back" type="button">← Retour à la galerie</button>
+  <div id="fade"></div>
+  <div id="error" role="alert"></div>
+</body>
+</html>
