@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0910">
+<title>The Lost Castle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 12 10.5 5h11L27 12 16 28z' fill='%23e3203f'/%3E%3Cpath d='M5 12h22M13 12l3 16 3-16' stroke='%23ffb3bd' stroke-width='1.2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Three.js comes from the CDN. The game scripts are classic scripts (so the page also works from file://)
+     and load these modules with a dynamic import() resolved through this import map. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="scene" aria-label="Donjon du château perdu"></canvas>
+
+<!-- Shared SVG definitions (HUD gem gradient) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hudGemGrad" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ff8a9a"/>
+      <stop offset="0.45" stop-color="#e8173a"/>
+      <stop offset="1" stop-color="#6d0018"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Home screen -->
+<section id="menu" class="screen">
+  <div class="menu-inner">
+    <img id="logo" src="logo.svg" alt="The Lost Castle" draggable="false">
+    <button id="play-btn" class="btn" type="button"><span>Jouer</span></button>
+  </div>
+</section>
+
+<!-- In-game HUD -->
+<div id="hud" aria-live="polite">
+  <div class="gem-panel">
+    <div class="gem-slots">
+      <svg class="gem-slot" viewBox="0 0 32 32" aria-hidden="true"><path class="g-body" d="M5 12 10.5 5h11L27 12 16 28z"/><path class="g-facets" d="M5.5 12h21M10.5 5 13 12l3 15.5M21.5 5 19 12l-3 15.5M13 12l3-7 3 7"/></svg>
+      <svg class="gem-slot" viewBox="0 0 32 32" aria-hidden="true"><path class="g-body" d="M5 12 10.5 5h11L27 12 16 28z"/><path class="g-facets" d="M5.5 12h21M10.5 5 13 12l3 15.5M21.5 5 19 12l-3 15.5M13 12l3-7 3 7"/></svg>
+      <svg class="gem-slot" viewBox="0 0 32 32" aria-hidden="true"><path class="g-body" d="M5 12 10.5 5h11L27 12 16 28z"/><path class="g-facets" d="M5.5 12h21M10.5 5 13 12l3 15.5M21.5 5 19 12l-3 15.5M13 12l3-7 3 7"/></svg>
+    </div>
+    <span id="gem-count">0 / 3</span>
+  </div>
+  <button id="sound-btn" class="icon-btn" type="button" aria-label="Couper le son" title="Son">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+  </button>
+</div>
+
+<div id="hint"><span id="hint-text">Cliquez sur une dalle pour avancer · Glissez pour regarder autour</span></div>
+
+<!-- Victory screen (the three gems are rendered in 3D between the title and the button) -->
+<section id="victory" class="screen" aria-live="assertive">
+  <h1 class="bravo" aria-label="Bravo !"><span>B</span><span>r</span><span>a</span><span>v</span><span>o</span><span class="excl">&nbsp;!</span></h1>
+  <div class="victory-bottom">
+    <p class="victory-sub">Les trois gemmes du château perdu brillent à nouveau.</p>
+    <button id="replay-btn" class="btn" type="button"><span>Rejouer</span></button>
+  </div>
+</section>
+
+<div id="loader"><div class="loader-gem"></div><p>Le donjon s'éveille…</p></div>
+<div id="error" role="alert"></div>
+<div id="fade"></div>
+
+<script src="js/core.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/level.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/gems.js"></script>
+<script src="js/world.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
