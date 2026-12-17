@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lost Castle — comparaison des versions</title>
+<style>
+  :root {
+    --bg: #14120f;
+    --panel: #1f1b16;
+    --border: #3a3129;
+    --text: #e9e1d4;
+    --muted: #a89b8a;
+    --accent: #c98b3c;
+    --code: #0f0d0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 12px;
+  }
+  section.intro, article.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+  pre {
+    background: var(--code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--text);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .logo {
+    width: 120px;
+    height: 120px;
+    flex: 0 0 120px;
+    object-fit: contain;
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .info { flex: 1 1 260px; }
+  .info dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    margin: 0 0 16px;
+  }
+  .info dt { color: var(--muted); }
+  .info dd { margin: 0; }
+  .model {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .play {
+    display: inline-block;
+    background: var(--accent);
+    color: #1a1208;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+  }
+  .play:hover { filter: brightness(1.1); }
+  @media (max-width: 600px) {
+    .logo { width: 96px; height: 96px; flex-basis: 96px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<section class="intro">
+  <h2>Consigne initiale (todo.md)</h2>
+  <pre>Dans ce dossier tu va générer plusieurs projets partir du même prompt ci-dessous.
+Je vais le lancer avec différents parametre (modele, effort, ...) et je vais comparer les résultats.
+
+Tu va travailler dans le sous-dossier que je vais te préciser, et créer le projet complet à l'intérieur.
+Tu n'as pas le droit de regarder le contenu des autres sous-dossier au premier niveau.
+
+Ecrit ton plan dans le sous dossier demandé, et pense a noter ta consommation de token pour ce projet, avec l'heure de départ et de fin, dans un fichier summary.md.
+
+Description du projet "The lost castle" :
+- Mini-jeu web en 3D avec Three.js (CDN). Le canvas est plein écran.
+- Le controle se fait à la souris et au touché sur les mobiles.
+- L'ambiance est sombre, mais pas effrayante. Imagine un dessin animé médieval fantastique. Low poly.
+
+Page d'accueil :
+- Tu dois créer un logo en SVG avec le nom du jeu. Ce logo doit être original, beau et lisible. Tu peux ajouter des éléments graphiques pour l'améliorer. Par contre garde le en une seule couleur unie : blanc.
+- Affiche ce logo avec un leger fondu, et un joli bouton "Jouer" juste en dessous. Le fond est un mur de pierre éclairé, en relief.
+- Clique sur "jouer" affiche l'écran du jeu avec un fondu.
+
+Le jeu :
+- Vue FPS. On se déplace en ligne droite en cliquant sur une dalle du sol.
+- Le sol est géré par une grille : on peut se déplacer n'importe ou, mais on arrive forcement au centre de la grille.
+- Il y a un seul niveau : c'est le donjon d'un chateau abandonné. Tu dois créer les assets toi même : mur de pierre, torches, autel, skelette au sol.
+- Dans le niveau place 3 gemmes rouge qui flottent. Le joueur doit les collecter. Prévoir un compteur en HUD. Quand le joueur collecte toutes les gemmes, affiche un beau message "Bravo" avec les 3 gemmes animées.
+
+Important : Le jeu doit être beau avec une ambiance sombre mais lisible. Ajoute des ombres et des effets de lumière. Les gemmes sont magiques, donc décore les avec des shaders, et une belle animation quand le joueur collecte et termine le jeu.</pre>
+</section>
+
+<!-- ============ Haiku 5.5 ============ -->
+<article class="card">
+  <div class="card-head">
+    <img class="logo" src="haiku-5.5-medium/logo.svg" alt="Logo The Lost Castle (haiku-5.5-medium)">
+    <div class="info">
+      <p class="model">Haiku 5.5 · medium</p>
+      <dl>
+        <dt>Durée</dt><dd>6 min 26 s</dd>
+        <dt>Tokens estimés</dt><dd>≈ 95 700</dd>
+      </dl>
+      <a class="play" href="haiku-5.5-medium/index.html">Jouer</a>
+    </div>
+  </div>
+</article>
+
+<!-- ============ Sonnet 5.5 ============ -->
+<article class="card">
+  <div class="card-head">
+    <img class="logo" src="sonnet-5.5-medium/logo.svg" alt="Logo The Lost Castle (sonnet-5.5-medium)">
+    <div class="info">
+      <p class="model">Sonnet 5.5 · medium</p>
+      <dl>
+        <dt>Durée</dt><dd>13 min 11 s</dd>
+        <dt>Tokens estimés</dt><dd>≈ 45 000 en sortie · ≈ 600 000 en entrée cumulée</dd>
+      </dl>
+      <a class="play" href="sonnet-5.5-medium/index.html">Jouer</a>
+    </div>
+  </div>
+</article>
+
+<!-- ============ Opus 5.5 medium ============ -->
+<article class="card">
+  <div class="card-head">
+    <img class="logo" src="opus-5.5-medium/logo.svg" alt="Logo The Lost Castle (opus-5.5-medium)">
+    <div class="info">
+      <p class="model">Opus 5.5 · medium</p>
+      <dl>
+        <dt>Durée</dt><dd>~11 min</dd>
+        <dt>Tokens estimés</dt><dd>≈ 35 000 en sortie · ≈ 1,2 M en entrée cumulée</dd>
+      </dl>
+      <a class="play" href="opus-5.5-medium/index.html">Jouer</a>
+    </div>
+  </div>
+</article>
+
+<!-- ============ Opus 5.5 high ============ -->
+<article class="card">
+  <div class="card-head">
+    <img class="logo" src="opus-5.5-high/logo.svg" alt="Logo The Lost Castle (opus-5.5-high)">
+    <div class="info">
+      <p class="model">Opus 5.5 · high</p>
+      <dl>
+        <dt>Durée</dt><dd>~33 min 30 s</dd>
+        <dt>Tokens estimés</dt><dd>≈ 60 000 en sortie · ≈ 2,5 à 3,5 M en entrée cumulée</dd>
+      </dl>
+      <a class="play" href="opus-5.5-high/index.html">Jouer</a>
+    </div>
+  </div>
+</article>
+
+</main>
+</body>
+</html>
