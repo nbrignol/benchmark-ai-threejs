@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="The Lost Castle">
+  <defs>
+    <mask id="cut-castle" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="340">
+      <rect width="640" height="340" fill="#fff"/>
+      <!-- windows -->
+      <path fill="#000" d="M316 134v-14a4 4 0 0 1 8 0v14z"/>
+      <path fill="#000" d="M308 106v-8a3 3 0 0 1 6 0v8z"/>
+      <path fill="#000" d="M326 106v-8a3 3 0 0 1 6 0v8z"/>
+      <path fill="#000" d="M255 124v-12a3 3 0 0 1 6 0v12z"/>
+      <path fill="#000" d="M379 124v-10a3 3 0 0 1 6 0v10z"/>
+      <!-- gate -->
+      <path fill="#000" d="M312 150v-10a8 8 0 0 1 16 0v10z"/>
+    </mask>
+    <mask id="cut-moon" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="340">
+      <rect width="640" height="340" fill="#fff"/>
+      <circle cx="492" cy="42" r="22" fill="#000"/>
+    </mask>
+  </defs>
+  <g fill="#fff" stroke="none">
+    <!-- castle silhouette -->
+    <g mask="url(#cut-castle)">
+      <!-- keep with merlons -->
+      <path d="M290 150V72h10V62h10v10h10V62h10v10h10V62h10v10h0V150z"/>
+      <!-- left tower with spire -->
+      <path d="M230 100L258 46l28 54h-8v50h-40v-50z"/>
+      <!-- broken right tower -->
+      <path d="M364 150V88l7-6 6 9 9-20 6 14 8-6V150z"/>
+      <!-- walls -->
+      <path d="M200 150v-14h8v-6h8v6h8v14zM414 150v-12h8v-6h8v6h8v12z"/>
+    </g>
+    <!-- flag -->
+    <path d="M258 48V28l18 7-18 7z"/>
+    <rect x="257" y="28" width="2" height="22"/>
+    <!-- moon -->
+    <circle cx="480" cy="52" r="26" mask="url(#cut-moon)"/>
+    <!-- stars -->
+    <path d="M170 40l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+    <path d="M214 74l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+    <path d="M436 40l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>
+    <path d="M520 96l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/>
+    <circle cx="140" cy="86" r="2"/>
+    <circle cx="560" cy="50" r="2"/>
+    <!-- ground -->
+    <rect x="150" y="150" width="340" height="3"/>
+    <!-- THE with ornaments -->
+    <rect x="170" y="187" width="108" height="2"/>
+    <rect x="362" y="187" width="108" height="2"/>
+    <path d="M282 188l5-5 5 5-5 5zM348 188l5-5 5 5-5 5z"/>
+    <text x="320" y="197" text-anchor="middle" font-family="'Cinzel Decorative','Cinzel','Trajan Pro',Georgia,serif" font-weight="700" font-size="30" letter-spacing="10" fill="#fff">THE</text>
+    <!-- title -->
+    <text x="320" y="282" text-anchor="middle" font-family="'Cinzel Decorative','Cinzel','Trajan Pro',Georgia,serif" font-weight="900" font-size="84" textLength="560" lengthAdjust="spacingAndGlyphs" fill="#fff">LOST CASTLE</text>
+    <!-- bottom flourish -->
+    <rect x="70" y="307" width="215" height="2"/>
+    <rect x="355" y="307" width="215" height="2"/>
+    <path d="M320 294l14 14-14 14-14-14z"/>
+    <path d="M290 308l-10-5v10zM350 308l10-5v10z"/>
+  </g>
+</svg>
