@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>The Lost Castle</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <!-- Page d'accueil -->
+  <section id="home" class="screen">
+    <canvas id="home-canvas"></canvas>
+    <div class="vignette"></div>
+    <div class="home-content">
+      <img class="logo" src="assets/logo.svg" alt="The Lost Castle">
+      <button id="play" class="play-btn" type="button"><span>Jouer</span></button>
+    </div>
+  </section>
+
+  <!-- Écran de jeu -->
+  <section id="game" class="screen hidden">
+    <canvas id="game-canvas"></canvas>
+    <p id="hint">Touchez une dalle pour avancer · Glissez pour regarder autour</p>
+    <div id="hud" aria-live="polite">
+      <div class="gems"><svg class="gem-ico" viewBox="0 0 24 24"><path d="M12 2 L21 9 L12 22 L3 9 Z M3 9 H21 M8 9 L12 2 L16 9 L12 22 Z"/></svg><svg class="gem-ico" viewBox="0 0 24 24"><path d="M12 2 L21 9 L12 22 L3 9 Z M3 9 H21 M8 9 L12 2 L16 9 L12 22 Z"/></svg><svg class="gem-ico" viewBox="0 0 24 24"><path d="M12 2 L21 9 L12 22 L3 9 Z M3 9 H21 M8 9 L12 2 L16 9 L12 22 Z"/></svg></div>
+      <div class="count"><span id="gem-count">0</span> / 3</div>
+    </div>
+
+    <!-- Écran de fin -->
+    <div id="win" class="win" aria-hidden="true">
+      <h1>Bravo&nbsp;!</h1>
+      <div class="win-gems"><canvas id="win-canvas"></canvas></div>
+      <p>Les trois gemmes ont retrouvé leur éclat.</p>
+      <button id="replay" class="play-btn win-btn" type="button"><span>Rejouer</span></button>
+    </div>
+  </section>
+
+  <div id="fade"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

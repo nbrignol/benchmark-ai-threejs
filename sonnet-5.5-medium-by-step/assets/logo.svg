@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 312" fill="none">
+<title>The Lost Castle</title>
+<g fill="#fff">
+ <!-- left tower with pointed roof + windows -->
+ <path fill-rule="evenodd" d="M208 72 L235 18 L262 72 V150 H208 Z M229 98 V112 H241 V98 L235 90 Z M229 126 V138 H241 V126 Z"/>
+ <!-- keep with battlements + gate -->
+ <path fill-rule="evenodd" d="M262 150 V82 H276 V92 H290 V82 H304 V92 H318 V82 H332 V92 H346 V82 H360 V92 H374 V150 Z M310 150 V124 Q310 108 321 98 Q332 108 332 124 V150 Z M280 108 V122 H290 V108 L285 102 Z M350 108 V122 H360 V108 L355 102 Z"/>
+ <!-- broken tower -->
+ <path d="M374 150 V108 L388 100 L393 111 L406 90 L412 104 L428 98 V150 Z"/>
+ <!-- crescent moon -->
+ <path d="M420 14 A28 28 0 1 0 446 62 A22 22 0 1 1 420 14 Z"/>
+ <!-- stars -->
+ <path d="M150 31 L152.25 37.75 L159 40 L152.25 42.25 L150 49 L147.75 42.25 L141 40 L147.75 37.75 Z M500 23 L501.75 28.25 L507 30 L501.75 31.75 L500 37 L498.25 31.75 L493 30 L498.25 28.25 Z M110 90 L111.25 93.75 L115 95 L111.25 96.25 L110 100 L108.75 96.25 L105 95 L108.75 93.75 Z M540 80 L541.25 83.75 L545 85 L541.25 86.25 L540 90 L538.75 86.25 L535 85 L538.75 83.75 Z M460 6 L461.0 9.0 L464 10 L461.0 11.0 L460 14 L459.0 11.0 L456 10 L459.0 9.0 Z M185 8 L186.0 11.0 L189 12 L186.0 13.0 L185 16 L184.0 13.0 L181 12 L184.0 11.0 Z"/>
+ <!-- ground -->
+ <path d="M190 154 H450 V160 H190 Z"/>
+</g>
+<g stroke="#fff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="butt" fill="none">
+<path transform="translate(60.0 215) scale(1)" d="M6 2 V56 H34"/>
+<path transform="translate(110.0 215) scale(1)" d="M14 4 H26 L36 14 V46 L26 56 H14 L4 46 V14 Z"/>
+<path transform="translate(160.0 215) scale(1)" d="M34 12 L28 4 H12 L5 12 V22 L12 30 H28 L35 38 V48 L28 56 H12 L5 48"/>
+<path transform="translate(210.0 215) scale(1)" d="M2 4 H38 M20 4 V58"/>
+<path transform="translate(290.0 215) scale(1)" d="M34 12 L28 4 H12 L5 12 V48 L12 56 H28 L34 48"/>
+<path transform="translate(340.0 215) scale(1)" d="M4 58 L20 3 L36 58 M10 40 H30"/>
+<path transform="translate(390.0 215) scale(1)" d="M34 12 L28 4 H12 L5 12 V22 L12 30 H28 L35 38 V48 L28 56 H12 L5 48"/>
+<path transform="translate(440.0 215) scale(1)" d="M2 4 H38 M20 4 V58"/>
+<path transform="translate(490.0 215) scale(1)" d="M6 2 V56 H34"/>
+<path transform="translate(540.0 215) scale(1)" d="M34 4 H6 V56 H34 M6 30 H28"/>
+</g>
+<g stroke="#fff" stroke-width="7" stroke-linejoin="miter" fill="none">
+<path transform="translate(274.0 172) scale(0.5)" d="M2 4 H38 M20 4 V58"/>
+<path transform="translate(308.0 172) scale(0.5)" d="M4 2 V58 M36 2 V58 M4 30 H36"/>
+<path transform="translate(342.0 172) scale(0.5)" d="M34 4 H6 V56 H34 M6 30 H28"/>
+</g>
+<g fill="#fff">
+ <path d="M90 172 H250 V175 H90 Z M390 172 H550 V175 H390 Z"/>
+ <path d="M60 172 L68 166 L76 172 L68 178 Z M564 172 L572 166 L580 172 L572 178 Z"/>
+ <path d="M40 296 H290 V299 H40 Z M350 296 H600 V299 H350 Z"/>
+ <path d="M320 288 L329 297.5 L320 307 L311 297.5 Z"/>
+</g>
+</svg>
