@@ -26,5 +26,11 @@ p{bottom:4%;left:50%;transform:translateX(-50%);text-align:center;width:max-cont
 <p hidden>Touchez une dalle pour avancer • Glissez pour regarder autour de vous</p>
 <section hidden id="win"><h1>Bravo !</h1><div id="trio"></div><button onclick="location.reload()">Rejouer</button></section>
 <div id="veil"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" onerror="this.onerror=null;this.src='three.min.js'"></script>
-<script>onload=()=>{let s=document.createElement('script');s.src='game.js';document.body.append(s)}</script></html>
+<script>
+(function(){
+  function add(src, ok, ko){ var s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=ko; document.body.append(s); }
+  function start(){ add('game.js'); }
+  add('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', start, function(){ add('three.min.js', start); });
+})();
+</script>
+</html>
