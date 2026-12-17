@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 390" fill="white">
+<defs>
+<path id="star" d="M0-12 3-3 10 0 3 3 0 12-3 3-10 0-3-3Z"/>
+<path id="tower" fill-rule="evenodd" d="M-14 0 0-34 14 0H10V35L-10 40V0ZM-2 7V17H2V7Q0 1-2 7"/>
+<path id="s" d="M88 0 86 37 74 17 42 13 29 24V40L89 75V109L66 130H5V91L18 112 52 117 64 105V89L5 53V21L28 0Z"/>
+<path id="t" d="M0 0H104L107 37 91 15H66V119L79 130H25L38 119V15H13L-3 37Z"/>
+<path id="l" d="M0 0H55L42 11V115H80L98 91 93 130H0L12 119V11Z"/>
+</defs>
+<path d="M249 52V4Q265 13 282 6Q271 20 251 16V52"/>
+<use href="#tower" transform="translate(250 56) scale(1.38)"/>
+<use href="#tower" x="213" y="77"/><use href="#tower" x="287" y="77"/>
+<path d="M167 121 201 104 201 90H208V97H218V90H226V97H234V86H266V97H274V90H282V97H292V90H299V104L333 121 258 110V101Q250 87 242 101V110Z"/>
+<use href="#star" x="173" y="77"/><use href="#star" x="327" y="77"/>
+<use href="#star" transform="translate(292 32) scale(.5)"/><use href="#star" transform="translate(205 27) scale(.45)"/>
+<path d="M40 143 182 140 191 143 182 146ZM460 143 318 140 309 143 318 146Z"/>
+<text x="253" y="154" text-anchor="middle" font-family="Georgia,serif" font-size="33" font-weight="bold" letter-spacing="7">THE</text>
+<g transform="translate(23 170)">
+<use href="#l"/>
+<path transform="translate(108)" fill-rule="evenodd" d="M0 21 24 0H86L110 21V109L86 130H24L0 109ZM31 24V106L44 117H66L79 106V24L66 13H44Z"/>
+<use href="#s" x="231"/><use href="#t" x="340"/>
+</g>
+<g transform="translate(42 317) scale(.62 .5)">
+<path d="M95 0V41L79 14H44L32 25V102L46 116H79L95 92V130H24L2 109V22L25 0Z"/>
+<path fill-rule="evenodd" d="M107 130 119 117 153 10 145 0H188L226 118 238 130H184L194 119 187 95H147L140 119 150 130ZM151 81H183L167 26Z"/>
+<use href="#s" x="247"/><use href="#t" x="354"/><use href="#l" x="472"/>
+<path d="M577 0H667V35L654 14H617V56H644L654 44V83L644 71H617V116H655L670 94V130H577L588 119V11Z"/>
+</g></svg>
