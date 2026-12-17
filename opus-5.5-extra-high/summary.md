@@ -4,15 +4,15 @@
 |---|---|
 | Modèle / effort | Claude Opus 5.5 — extra-high |
 | Début | 2026-12-17 20:25:47 |
-| Fin | 2026-12-17 21:17:45 |
-| Durée | 51 min 58 s |
-| Tokens (estimation) | ~80 k tokens générés (code, logo, plan, éditions) ; contexte saturé une fois (une compaction), donc plusieurs millions de tokens d'entrée cumulés, cache compris. Chiffre exact : `/cost` dans la session. |
+| Fin | 2026-12-17 21:26:34 (correctif CDN inclus) |
+| Durée | 1 h 00 min 47 s (première livraison à 21:17:45, soit 51 min 58 s, puis 8 min 49 s pour le correctif CDN) |
+| Tokens (estimation) | ~85 k tokens générés (code, logo, plan, éditions, correctif CDN compris) ; contexte saturé une fois (une compaction), donc plusieurs millions de tokens d'entrée cumulés, cache compris. Chiffre exact : `/cost` dans la session. |
 | Taille du projet | 183 Ko de sources, 4 047 lignes (HTML, CSS, JS) |
 
 L'estimation de tokens est approximative : elle vient de la taille des fichiers produits et du volume des échanges. Seul `/cost` donne la valeur réelle.
 
 ## Lancer le jeu
-- Ouvrir `index.html` (via un serveur local ou en `file://`). Three.js r170 est chargé depuis jsDelivr : il faut une connexion internet.
+- Ouvrir `index.html` (via un serveur local ou en `file://`). Three.js r170 est chargé depuis un CDN, donc il faut une connexion internet. Le jeu essaie jsDelivr, puis unpkg, puis esm.sh si un bloqueur de contenu ou une panne empêche le chargement.
 - Aucune étape de build. Les scripts `js/*.js` sont des scripts classiques, et Three est chargé par `import()` dynamique.
 
 ## Contenu
@@ -31,7 +31,7 @@ L'estimation de tokens est approximative : elle vient de la taille des fichiers 
 - **Bonus** : sons synthétisés en WebAudio (ambiance, gouttes, pas, carillons, fanfare), avec un bouton pour couper le son (mémorisé).
 
 ## Paramètres de debug (URL)
-`?play` (saute l'accueil), `?win` (victoire immédiate), `?at=x,z` (case de départ), `?yaw=deg`, `?pitch=deg`, `?noshadow`, `?nopost`, `?neutral` (tone mapping Neutral).
+`?play` (saute l'accueil), `?win` (victoire immédiate), `?at=x,z` (case de départ), `?yaw=deg`, `?pitch=deg`, `?noshadow`, `?nopost`, `?neutral` (tone mapping Neutral), `?cdn=0|1|2` (force la source de Three.js : jsDelivr, unpkg, esm.sh).
 
 ## Vérifications faites
 - `node --check` sur tous les fichiers JS et validation de la carte (chemins, objets) avec Node.
@@ -44,3 +44,15 @@ L'estimation de tokens est approximative : elle vient de la taille des fichiers 
   - voile de la victoire passé de 0.72 à 0.8 ;
   - contour de survol des dalles adouci (×0.85 au lieu de ×1.4).
 - Affichage portrait/mobile et ouverture en `file://` : prévus dans le code, mais pas testés dans un navigateur.
+
+## Correctif CDN (21:18 → 21:26, demandé par l'utilisateur, compté dans la durée)
+- **Problème** : dans le navigateur de l'utilisateur, une extension bloquait `three.module.js` sur jsDelivr (`ERR_BLOCKED_BY_CLIENT`), et le jeu ne démarrait pas.
+- **Correctif** :
+  - l'import map est maintenant écrite au chargement à partir d'une liste de sources (jsDelivr, unpkg en version minifiée, esm.sh) ;
+  - si Three ne se charge pas, la page se recharge avec la source suivante ;
+  - le message d'erreur final cite tous les CDN et l'hypothèse d'un bloqueur.
+- **Vérifié** :
+  - présence et en-têtes CORS de tous les modules sur unpkg et esm.sh (curl) ;
+  - avec esm.sh, le cœur et les addons partagent la même instance de Three ;
+  - choix de la source selon `?cdn` et URL de rechargement (tests Node).
+- **Pas encore vérifié** : la bascule dans un vrai navigateur avec le bloqueur.

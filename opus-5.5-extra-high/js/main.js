@@ -23,7 +23,16 @@
       ]);
     } catch (e) {
       console.error(e);
-      LC.ui.showError('Impossible de charger Three.js depuis le CDN (cdn.jsdelivr.net). Vérifiez votre connexion internet, ou qu’un bloqueur de contenu ne bloque pas ce site, puis rechargez la page.');
+      // Blocked or unreachable source: reload with the next CDN of the list in index.html.
+      const cdn = LC.cdn;
+      if (cdn && cdn.index + 1 < cdn.count) {
+        console.warn(`Three.js could not be loaded from ${cdn.name}: trying the next CDN.`);
+        const url = new URL(location.href);
+        url.searchParams.set('cdn', String(cdn.index + 1));
+        location.replace(url.href);
+        return;
+      }
+      LC.ui.showError('Impossible de charger Three.js depuis les CDN (jsDelivr, unpkg, esm.sh). Vérifiez votre connexion internet, ou qu’un bloqueur de contenu ne les bloque pas, puis rechargez la page.');
       return;
     }
     window.THREE = mods[0];

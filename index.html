@@ -23,7 +23,7 @@
     line-height: 1.55;
   }
   main {
-    max-width: 960px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 32px 20px 64px;
   }
@@ -49,6 +49,29 @@
     margin: 0;
     color: var(--text);
   }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .grid article.card { margin-bottom: 0; }
+  pre.clamped {
+    max-height: calc(2 * 1.55em + 28px);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .more {
+    margin-top: 10px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 4px 14px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .more:hover { border-color: var(--accent); }
   .card-head {
     display: flex;
     flex-direction: column;
@@ -64,14 +87,9 @@
     padding: 16px;
   }
   .info { flex: 1 1 260px; }
-  .info dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 6px 16px;
-    margin: 0 0 16px;
-  }
-  .info dt { color: var(--muted); }
-  .info dd { margin: 0; }
+  .info dl { margin: 0 0 16px; }
+  .info dt { color: var(--muted); font-size: 0.85rem; }
+  .info dd { margin: 0 0 8px; }
   .model {
     font-size: 1.25rem;
     font-weight: 600;
@@ -94,7 +112,7 @@
 
 <section class="intro">
   <h2>Consigne initiale (todo.md)</h2>
-  <pre>Dans ce dossier tu vas générer plusieurs projets à partir du même prompt ci-dessous.
+  <pre id="prompt" class="clamped">Dans ce dossier tu vas générer plusieurs projets à partir du même prompt ci-dessous.
 Je vais le lancer avec différents paramètre (modèle, effort, ...) et je vais comparer les résultats.
 
 Tu vas travailler dans le sous-dossier que je vais te préciser, et créer le projet complet à l'intérieur.
@@ -119,7 +137,10 @@ Le jeu :
 - Dans le niveau place 3 gemmes rouges qui flottent. Le joueur doit les collecter. Prévoir un compteur en HUD. Quand le joueur collecte toutes les gemmes, affiche un beau message "Bravo" avec les 3 gemmes animées.
 
 Important : Le jeu doit être beau avec une ambiance sombre mais lisible. Ajoute des ombres et des effets de lumière. Les gemmes sont magiques, donc décore-les avec des shaders, et une belle animation quand le joueur collecte et termine le jeu.</pre>
+  <button class="more" id="more" aria-expanded="false" aria-controls="prompt">Voir plus</button>
 </section>
+
+<div class="grid">
 
 <!-- ============ Haiku 5.5 ============ -->
 <article class="card">
@@ -181,6 +202,31 @@ Important : Le jeu doit être beau avec une ambiance sombre mais lisible. Ajoute
   </div>
 </article>
 
+<!-- ============ Opus 5.5 extra-high ============ -->
+<article class="card">
+  <div class="card-head">
+    <img class="logo" src="opus-5.5-extra-high/logo.svg" alt="Logo The Lost Castle (opus-5.5-extra-high)">
+    <div class="info">
+      <p class="model">Opus 5.5 · extra-high</p>
+      <dl>
+        <dt>Durée</dt><dd>1 h 00 min 47 s</dd>
+        <dt>Tokens estimés</dt><dd>≈ 85 000 en sortie · plusieurs millions en entrée cumulée</dd>
+      </dl>
+      <a class="play" href="opus-5.5-extra-high/index.html">Jouer</a>
+    </div>
+  </div>
+</article>
+
+</div>
+
 </main>
+<script>
+  const pre = document.getElementById('prompt'), btn = document.getElementById('more');
+  btn.addEventListener('click', () => {
+    const open = pre.classList.toggle('clamped') === false;
+    btn.textContent = open ? 'Voir moins' : 'Voir plus';
+    btn.setAttribute('aria-expanded', open);
+  });
+</script>
 </body>
 </html>

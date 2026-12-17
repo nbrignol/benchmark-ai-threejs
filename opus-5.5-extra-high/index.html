@@ -10,15 +10,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<!-- Three.js comes from the CDN. The game scripts are classic scripts (so the page also works from file://)
-     and load these modules with a dynamic import() resolved through this import map. -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
+<!-- Three.js comes from a CDN. The game scripts are classic scripts (so the page also works from file://)
+     and load its modules with a dynamic import() resolved through the import map written below.
+     A content blocker can stop one source, so the map is built from a list: ?cdn=N picks the source,
+     and js/main.js reloads the page with the next one if Three fails to load
+     (a browser accepts an import map only before the first module loads). -->
+<script>
+  (function () {
+    const v = '0.170.0';
+    const sources = [
+      { name: 'jsDelivr', three: `https://cdn.jsdelivr.net/npm/three@${v}/build/three.module.js`, addons: `https://cdn.jsdelivr.net/npm/three@${v}/examples/jsm/` },
+      { name: 'unpkg', three: `https://unpkg.com/three@${v}/build/three.module.min.js`, addons: `https://unpkg.com/three@${v}/examples/jsm/` },
+      { name: 'esm.sh', three: `https://esm.sh/three@${v}`, addons: `https://esm.sh/three@${v}/examples/jsm/` },
+    ];
+    let i = parseInt(new URLSearchParams(location.search).get('cdn'), 10);
+    if (!(i >= 0 && i < sources.length)) i = 0;
+    const LC = (window.LC = window.LC || {});
+    LC.cdn = { index: i, count: sources.length, name: sources[i].name };
+    const map = document.createElement('script');
+    map.type = 'importmap';
+    map.textContent = JSON.stringify({ imports: { three: sources[i].three, 'three/addons/': sources[i].addons } });
+    document.currentScript.after(map);
+  })();
 </script>
 </head>
 <body>
