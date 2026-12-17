@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 398" fill="white" role="img" aria-labelledby="name">
+<title id="name">The Lost Castle</title>
+<defs>
+  <path id="star" d="M0-12Q1-2 8 0Q1 2 0 12Q-1 2-8 0Q-1-2 0-12"/>
+  <path id="fir" d="M0 0L-8 23L-4 21L-13 37L-7 34L-18 50L0 44L14 49L7 35L12 37L4 20L8 22Z"/>
+  <path id="spire" fill-rule="evenodd" d="M0 0L-2 18L-6 28L-17 46L-12 45L-12 51L-10 54L-10 91H10V54L12 51V45L17 46L7 30L2 17ZM-2 70V60Q0 53 2 60V70ZM-10 43L-1 24L-5 42Z"/>
+  <g id="land">
+    <path d="M172 193L250 174L230 176L297 151L277 154L333 126L358 143L395 154L341 150L298 169L320 155L257 179L269 179Z"/>
+    <path d="M224 159L303 112L309 116L337 91L356 125L335 103L321 122L328 108L304 132L302 120Z"/>
+    <use href="#fir" transform="translate(282 125) scale(.8)"/>
+    <use href="#fir" transform="translate(262 143) scale(.5)"/>
+    <use href="#fir" transform="translate(316 111) scale(.76)"/>
+    <path d="M252 203L348 189L357 183L366 188L359 194L349 192Z"/>
+    <use href="#star" transform="translate(292 73) scale(.87)"/>
+    <use href="#star" transform="translate(254 119) scale(.55)"/>
+    <circle cx="274" cy="93" r="2"/><circle cx="335" cy="53" r="2.1"/>
+  </g>
+  <path id="t" d="M0 0Q5 3 19 3H78Q91 3 95 0L99 29Q88 13 73 13H59V91Q59 101 70 106H26Q37 101 37 91V13H22Q8 14-4 29Z"/>
+  <path id="s" d="M70 1L70 30Q57 8 39 9C20 9 15 26 34 36L55 47C96 67 72 112 34 108Q17 107 7 102L1 71Q18 99 39 98C59 98 66 78 44 67L25 57C-13 37 6-4 44 0Q62 4 70 1"/>
+  <path id="accent" d="M202 374Q270 366 330 377Q362 381 393 371Q368 389 332 383Q260 371 202 374M314 364Q360 370 388 364L367 371Z"/>
+</defs>
+<use href="#land"/><use href="#land" transform="translate(820 0) scale(-1 1)"/>
+<path d="M482 30A31 31 0 1 1 454 78A35 35 0 0 0 482 30"/>
+<use href="#star" x="462" y="46"/><use href="#star" x="365" y="32" transform="translate(73 6) scale(.8)"/>
+<path d="M408 42V4Q417-1 431 6Q442 11 454 5Q445 21 431 17Q416 12 411 17V42Z"/>
+<use href="#spire" transform="translate(409 21) scale(1.22)"/>
+<use href="#spire" x="371" y="48"/><use href="#spire" transform="translate(445 54) scale(.95)"/>
+<use href="#spire" transform="translate(346 78) scale(.72)"/><use href="#spire" transform="translate(471 69) scale(.84)"/>
+<path fill-rule="evenodd" d="M338 123V116H344V121H350V116H358V120H365V115H374V120L393 99H426L443 120V112H451V117H458V112H465V117H472V112H480V133L496 145L479 142L502 157L443 146L458 153L423 148V136Q410 109 397 136V148L363 153L376 146L316 157L337 141L325 143L341 132ZM378 136V127Q381 119 384 127V135ZM435 136V127Q438 119 441 127V137Z"/>
+<path d="M366 167H394L396 176L391 170H384V194L388 197H373L377 194V170H371L365 176ZM399 167H412L409 170V180H421V170L418 167H431L428 170V194L431 197H418L421 194V183H409V194L412 197H399L402 194V170ZM435 167H457V174L453 170H445V180H452L455 177V186L452 183H445V194H454L459 189L457 197H435L438 194V170Z" transform="translate(-2)"/>
+<!-- Lettrage dessiné pour le jeu -->
+<g transform="translate(3 222) scale(.836 1)">
+ <path d="M0-9Q29-2 60-9Q41 1 43 18V103C83 94 118 140 175 116Q145 145 79 127Q28 111 2 124Q16 114 16 97V15Q16 0 0-9Z"/>
+ <path fill-rule="evenodd" d="M116 0C185-3 191 105 115 108C44 110 43 4 116 0ZM108 10C72 16 84 106 124 98C160 91 146 3 108 10Z"/>
+ <use href="#s" x="172"/><use href="#t" x="258"/>
+ <g transform="translate(30 0)">
+ <path d="M494-9L495 33Q475-1 445 1C384 6 391 113 446 113Q480 113 505 76Q496 113 476 126L479 116C429 142 368 115 371 55C373 9 413-23 465-10Q486-5 494-9Z"/>
+ <path fill-rule="evenodd" d="M497 106Q506 101 513 85L551-4L591 86Q597 101 606 106H563Q571 102 567 91L561 77H525L518 94Q515 101 524 106ZM529 67H557L543 33Z"/>
+ <use href="#s" x="599"/><use href="#t" transform="translate(684 0) scale(.96 1)"/>
+ <path d="M781 3H824Q813 8 813 20V96H835Q849 95 861 77L854 106H781Q792 101 791 89V19Q791 8 781 3Z"/>
+ <path d="M863 3H937L941 27Q930 13 915 13H896V48H914Q925 48 930 39V68Q924 58 914 58H896V96Q932 98 945 78L940 108Q903 108 881 120Q840 142 787 125Q824 131 864 112L874 105V18Q874 8 863 3Z"/>
+</g></g>
+<use href="#accent"/><use href="#accent" transform="translate(820 0) scale(-1 1)"/>
+<path fill-rule="evenodd" d="M410 351L426 370L410 395L394 370ZM410 359L400 370L410 386L420 370ZM410 364L414 370L410 380L406 370Z"/>
+</svg>

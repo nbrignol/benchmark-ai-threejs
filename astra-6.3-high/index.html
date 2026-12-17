@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1020" />
+    <title>The Lost Castle</title>
+    <link rel="icon" href="ruby.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Donjon du château. Faites glisser pour regarder autour de vous et touchez une dalle pour avancer."
+    ></canvas>
+    <div id="shade"></div>
+    <main id="menu" hidden>
+      <h1><img src="logo.svg" alt="The Lost Castle" /></h1>
+      <button class="action" id="play"><span>Jouer</span></button>
+    </main>
+    <div id="hud" hidden>
+      <output aria-live="polite" aria-label="Gemmes collectées"
+        ><img src="ruby.svg" alt="" /><b id="score">0</b><span>/</span>3</output
+      >
+      <div id="hint">Cliquez sur une dalle pour avancer <i></i> Glissez pour regarder</div>
+    </div>
+    <section id="win" hidden>
+      <h2>Bravo</h2>
+      <p>Les trois gemmes sont réunies</p>
+      <button class="action" id="again"><span>Rejouer</span></button>
+    </section>
+    <nav>
+      <button id="home" class="round" aria-label="Revenir à l’accueil" hidden>
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M2 12 12 3 22 12 M5 10V21H10V15H14V21H19V10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <button id="sound" class="round" aria-label="Son" aria-pressed="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 9H6L12 4V20L6 15H2Z" />
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+            <path class="off" d="M16 9L22 15M16 15L22 9" />
+          </g>
+        </svg>
+      </button>
+    </nav>
+    <div id="fade"></div>
+    <div id="error" hidden>
+      Chargement impossible. Vérifiez votre connexion et la prise en charge de WebGL 2.<button
+        onclick="location.reload()"
+      >
+        Réessayer
+      </button>
+    </div>
+    <script type="module">
+      import('./main.js').catch((e) => {
+        console.error(e)
+        document.getElementById('error').hidden = false
+      })
+    </script>
+  </body>
+</html>
