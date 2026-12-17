@@ -51,19 +51,17 @@
   }
   .card-head {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 20px;
-    flex-wrap: wrap;
   }
   .logo {
-    width: 120px;
-    height: 120px;
-    flex: 0 0 120px;
-    object-fit: contain;
+    width: 100%;
+    height: auto;
+    display: block;
     background: #000;
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 8px;
+    padding: 16px;
   }
   .info { flex: 1 1 260px; }
   .info dl {
@@ -89,9 +87,6 @@
     border-radius: 6px;
   }
   .play:hover { filter: brightness(1.1); }
-  @media (max-width: 600px) {
-    .logo { width: 96px; height: 96px; flex-basis: 96px; }
-  }
 </style>
 </head>
 <body>
@@ -99,31 +94,31 @@
 
 <section class="intro">
   <h2>Consigne initiale (todo.md)</h2>
-  <pre>Dans ce dossier tu va générer plusieurs projets partir du même prompt ci-dessous.
-Je vais le lancer avec différents parametre (modele, effort, ...) et je vais comparer les résultats.
+  <pre>Dans ce dossier tu vas générer plusieurs projets à partir du même prompt ci-dessous.
+Je vais le lancer avec différents paramètre (modèle, effort, ...) et je vais comparer les résultats.
 
-Tu va travailler dans le sous-dossier que je vais te préciser, et créer le projet complet à l'intérieur.
-Tu n'as pas le droit de regarder le contenu des autres sous-dossier au premier niveau.
+Tu vas travailler dans le sous-dossier que je vais te préciser, et créer le projet complet à l'intérieur.
+Tu n'as pas le droit de regarder le contenu des autres sous-dossiers au premier niveau.
 
-Ecrit ton plan dans le sous dossier demandé, et pense a noter ta consommation de token pour ce projet, avec l'heure de départ et de fin, dans un fichier summary.md.
+Écris ton plan dans le sous-dossier demandé, et pense à noter ta consommation de token pour ce projet, avec l'heure de départ et de fin, dans un fichier summary.md.
 
 Description du projet "The lost castle" :
 - Mini-jeu web en 3D avec Three.js (CDN). Le canvas est plein écran.
-- Le controle se fait à la souris et au touché sur les mobiles.
+- Le contrôle se fait à la souris et au toucher sur les mobiles.
 - L'ambiance est sombre, mais pas effrayante. Imagine un dessin animé médieval fantastique. Low poly.
 
 Page d'accueil :
-- Tu dois créer un logo en SVG avec le nom du jeu. Ce logo doit être original, beau et lisible. Tu peux ajouter des éléments graphiques pour l'améliorer. Par contre garde le en une seule couleur unie : blanc.
-- Affiche ce logo avec un leger fondu, et un joli bouton "Jouer" juste en dessous. Le fond est un mur de pierre éclairé, en relief.
+- Tu dois créer un logo en SVG avec le nom du jeu. Ce logo doit être original, beau et lisible. Tu peux ajouter des éléments graphiques pour l'améliorer. Par contre garde-le en une seule couleur unie : blanc.
+- Affiche ce logo avec un léger fondu, et un joli bouton "Jouer" juste en dessous. Le fond est un mur de pierre éclairé, en relief.
 - Clique sur "jouer" affiche l'écran du jeu avec un fondu.
 
 Le jeu :
 - Vue FPS. On se déplace en ligne droite en cliquant sur une dalle du sol.
-- Le sol est géré par une grille : on peut se déplacer n'importe ou, mais on arrive forcement au centre de la grille.
-- Il y a un seul niveau : c'est le donjon d'un chateau abandonné. Tu dois créer les assets toi même : mur de pierre, torches, autel, skelette au sol.
-- Dans le niveau place 3 gemmes rouge qui flottent. Le joueur doit les collecter. Prévoir un compteur en HUD. Quand le joueur collecte toutes les gemmes, affiche un beau message "Bravo" avec les 3 gemmes animées.
+- Le sol est géré par une grille : on peut se déplacer n'importe où, mais on arrive forcément au centre de la grille.
+- Il y a un seul niveau : c'est le donjon d'un château abandonné. Tu dois créer les assets toi-même : mur de pierre, torches, autel, squelette au sol.
+- Dans le niveau place 3 gemmes rouges qui flottent. Le joueur doit les collecter. Prévoir un compteur en HUD. Quand le joueur collecte toutes les gemmes, affiche un beau message "Bravo" avec les 3 gemmes animées.
 
-Important : Le jeu doit être beau avec une ambiance sombre mais lisible. Ajoute des ombres et des effets de lumière. Les gemmes sont magiques, donc décore les avec des shaders, et une belle animation quand le joueur collecte et termine le jeu.</pre>
+Important : Le jeu doit être beau avec une ambiance sombre mais lisible. Ajoute des ombres et des effets de lumière. Les gemmes sont magiques, donc décore-les avec des shaders, et une belle animation quand le joueur collecte et termine le jeu.</pre>
 </section>
 
 <!-- ============ Haiku 5.5 ============ -->
