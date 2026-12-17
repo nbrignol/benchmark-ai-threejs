@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 800 376" role="img" aria-label="The Lost Castle">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Cinzel+Decorative:wght@900&amp;display=swap');
+  </style>
+  <defs>
+    <mask id="lc-castle-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="372">
+      <rect x="0" y="0" width="800" height="372" fill="#fff"/>
+      <!-- gate -->
+      <path d="M387 182 V156 A13 13 0 0 1 413 156 V182 Z" fill="#000"/>
+      <!-- keep windows -->
+      <path d="M368 134 V122 A4 4 0 0 1 376 122 V134 Z" fill="#000"/>
+      <path d="M424 134 V122 A4 4 0 0 1 432 122 V134 Z" fill="#000"/>
+      <!-- top tower window -->
+      <path d="M396 90 V80 A4 4 0 0 1 404 80 V90 Z" fill="#000"/>
+      <!-- side tower windows -->
+      <path d="M327 146 V132 A4 4 0 0 1 335 132 V146 Z" fill="#000"/>
+      <path d="M465 146 V132 A4 4 0 0 1 473 132 V146 Z" fill="#000"/>
+      <!-- arrow slits -->
+      <rect x="267" y="140" width="4" height="12" fill="#000"/>
+      <rect x="529" y="140" width="4" height="12" fill="#000"/>
+    </mask>
+    <mask id="lc-moon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="372">
+      <circle cx="252" cy="62" r="22" fill="#fff"/>
+      <circle cx="262" cy="55" r="19" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g fill="#fff" stroke="none">
+    <!-- moon & stars -->
+    <circle cx="252" cy="62" r="22" mask="url(#lc-moon-mask)"/>
+    <path d="M548 42 Q548 52 558 52 Q548 52 548 62 Q548 52 538 52 Q548 52 548 42 Z"/>
+    <path d="M584 86 Q584 92 590 92 Q584 92 584 98 Q584 92 578 92 Q584 92 584 86 Z"/>
+    <path d="M212 108 Q212 113 217 113 Q212 113 212 118 Q212 113 207 113 Q212 113 212 108 Z"/>
+    <path d="M300 30 Q300 34 304 34 Q300 34 300 38 Q300 34 296 34 Q300 34 300 30 Z"/>
+    <path d="M512 22 Q512 26 516 26 Q512 26 512 30 Q512 26 508 26 Q512 26 512 22 Z"/>
+
+    <!-- castle silhouette -->
+    <g mask="url(#lc-castle-mask)">
+      <!-- hill -->
+      <path d="M226 194 Q300 172 360 176 L440 176 Q500 172 574 194 Z"/>
+      <!-- outer small towers -->
+      <path d="M258 182 V116 H263 V124 H266.5 V116 H271.5 V124 H275 V116 H280 V182 Z"/>
+      <path d="M520 182 V116 H525 V124 H528.5 V116 H533.5 V124 H537 V116 H542 V182 Z"/>
+      <!-- curtain walls -->
+      <path d="M280 182 V140 H288 V132 H294 V140 H302 V132 H308 V140 H316 V182 Z"/>
+      <path d="M484 182 V140 H492 V132 H498 V140 H506 V132 H512 V140 H520 V182 Z"/>
+      <!-- side towers + roofs -->
+      <rect x="316" y="112" width="30" height="70"/>
+      <path d="M309 113 L331 70 L353 113 Z"/>
+      <rect x="454" y="112" width="30" height="70"/>
+      <path d="M447 113 L469 70 L491 113 Z"/>
+      <!-- keep with crenellations -->
+      <path d="M360 182 V100 H370 V110 H377 V100 H387 V110 H395 V100 H405 V110 H413 V100 H423 V110 H430 V100 H440 V182 Z"/>
+      <!-- central tower -->
+      <rect x="386" y="62" width="28" height="40"/>
+      <path d="M380 64 L400 22 L420 64 Z"/>
+    </g>
+    <!-- banners on side towers -->
+    <path d="M331 70 V56 L344 60 L331 64 Z"/>
+    <path d="M469 70 V56 L482 60 L469 64 Z"/>
+    <rect x="330" y="54" width="2" height="18"/>
+    <rect x="468" y="54" width="2" height="18"/>
+    <!-- main flag -->
+    <rect x="399" y="0" width="2.4" height="24"/>
+    <path d="M401 1 Q413 -3 425 4 Q432 8 440 6 Q432 12 424 12 Q413 10 401 14 Z"/>
+
+    <!-- "THE" with side rules -->
+    <rect x="296" y="218" width="64" height="2.5"/>
+    <rect x="440" y="218" width="64" height="2.5"/>
+    <path d="M290 219.25 L296 214 L302 219.25 L296 224.5 Z"/>
+    <path d="M498 219.25 L504 214 L510 219.25 L504 224.5 Z"/>
+    <text x="407" y="229" text-anchor="middle" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-weight="700" font-size="27" letter-spacing="14">THE</text>
+
+    <!-- title -->
+    <text x="400" y="304" text-anchor="middle" font-family="'Cinzel Decorative', 'Cinzel', Georgia, serif" font-weight="900" font-size="80" textLength="660" lengthAdjust="spacingAndGlyphs">LOST CASTLE</text>
+
+    <!-- divider with central gem -->
+    <path d="M400 322 L414 336 L400 352 L386 336 Z"/>
+    <path d="M400 316 L420 336 L400 358 L380 336 Z M400 319.5 L382.8 336 L400 355 L417.2 336 Z" fill-rule="evenodd"/>
+    <circle cx="322" cy="336" r="3.5"/>
+    <circle cx="478" cy="336" r="3.5"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">
+    <path d="M374 336 H246 C232 336 226 326 233 319 C240 312 252 318 248 326 C245 331 238 329 239 324"/>
+    <path d="M426 336 H554 C568 336 574 326 567 319 C560 312 548 318 552 326 C555 331 562 329 561 324"/>
+    <path d="M360 344 Q330 352 300 344" stroke-width="1.6"/>
+    <path d="M440 344 Q470 352 500 344" stroke-width="1.6"/>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0812">
+  <title>The Lost Castle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <!-- Écran d'accueil -->
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <div id="logo" class="logo" aria-label="The Lost Castle"></div>
+      <button id="play" class="btn" type="button"><span>Jouer</span></button>
+    </div>
+    <p class="menu-credit">Cliquez sur une dalle pour avancer · glissez pour regarder autour</p>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="gem-counter" id="counter">
+      <svg class="gem-ico" viewBox="0 0 24 32"><path d="M12 1 L22 12 L12 31 L2 12 Z"/><path d="M2 12 H22 M12 1 L8 12 L12 31 L16 12 Z" class="facet"/></svg>
+      <svg class="gem-ico" viewBox="0 0 24 32"><path d="M12 1 L22 12 L12 31 L2 12 Z"/><path d="M2 12 H22 M12 1 L8 12 L12 31 L16 12 Z" class="facet"/></svg>
+      <svg class="gem-ico" viewBox="0 0 24 32"><path d="M12 1 L22 12 L12 31 L2 12 Z"/><path d="M2 12 H22 M12 1 L8 12 L12 31 L16 12 Z" class="facet"/></svg>
+      <span class="count"><b id="count">0</b> / 3</span>
+    </div>
+    <div id="hint" class="hint">Touchez une dalle du sol pour avancer</div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <!-- Écran de victoire -->
+  <div id="win" class="screen hidden">
+    <div class="win-inner">
+      <canvas id="win-gl"></canvas>
+      <h1 class="bravo">Bravo&nbsp;!</h1>
+      <p class="win-sub">Les trois gemmes ont retrouvé leur éclat.<br>Le château perdu s'illumine à nouveau.</p>
+      <button id="replay" class="btn" type="button"><span>Rejouer</span></button>
+    </div>
+  </div>
+
+  <div id="fade"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

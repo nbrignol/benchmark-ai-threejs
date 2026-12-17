@@ -1,0 +1,122 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: #07080d; color: #fff;
+  font-family: 'Cinzel', Georgia, serif;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas { display: block; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.hidden { display: none !important; }
+
+/* ---------- fade overlay ---------- */
+#fade {
+  position: fixed; inset: 0; background: #000; pointer-events: none;
+  opacity: 1; transition: opacity 1.1s ease; z-index: 50;
+}
+#fade.out { opacity: 0; }
+
+/* ---------- menu ---------- */
+#menu { position: fixed; inset: 0; z-index: 10; transition: opacity 1s ease; }
+#menu.leave { opacity: 0; }
+#menu-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.menu-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 30%, rgba(4,5,10,.55) 70%, rgba(2,2,6,.92) 100%);
+}
+.menu-content {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4vh; padding: 4vh 4vw;
+}
+.logo {
+  width: min(78vw, 640px); height: auto; overflow: visible;
+  opacity: 0; transform: translateY(14px) scale(.98);
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(255,190,120,.18));
+  transition: opacity 2.4s ease, transform 2.4s cubic-bezier(.2,.7,.2,1);
+}
+.logo .small { font-family: 'Cinzel', Georgia, serif; font-weight: 600; font-size: 30px; letter-spacing: 12px; }
+.logo .big { font-family: 'Cinzel Decorative', Georgia, serif; font-weight: 900; font-size: 84px; letter-spacing: 4px; }
+.ready .logo { opacity: 1; transform: none; }
+
+.btn {
+  position: relative; font: 700 clamp(18px, 2.4vw, 24px) 'Cinzel', Georgia, serif;
+  letter-spacing: .3em; text-transform: uppercase; color: #fff4e0;
+  padding: .85em 2.4em .85em 2.7em; border: none; cursor: pointer;
+  background: linear-gradient(180deg, rgba(120,40,30,.92), rgba(62,16,18,.95));
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  box-shadow: inset 0 0 0 2px rgba(255,210,150,.5);
+  transition: transform .25s ease, filter .25s ease, opacity 1.6s ease 1s;
+  text-shadow: 0 2px 4px rgba(0,0,0,.6);
+  filter: drop-shadow(0 0 0 rgba(255,80,60,0));
+}
+.btn::before {
+  content: ''; position: absolute; inset: 4px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  border: 1px solid rgba(255,210,150,.55);
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 50%);
+  pointer-events: none;
+}
+.btn span { position: relative; }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px) scale(1.04); filter: brightness(1.25) drop-shadow(0 0 14px rgba(255,90,60,.6)); outline: none; }
+.btn:active { transform: scale(.98); }
+#menu .btn { opacity: 0; }
+.ready #menu .btn, #menu.ready .btn { opacity: 1; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; transition: opacity .8s; }
+.hud-panel {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 22px; border-radius: 40px;
+  background: linear-gradient(180deg, rgba(20,16,26,.72), rgba(10,8,14,.72));
+  border: 1px solid rgba(255,200,150,.25);
+  box-shadow: 0 6px 24px rgba(0,0,0,.5);
+}
+.slots { display: flex; gap: 10px; }
+.slot { width: 26px; height: 32px; overflow: visible; }
+.gem-outline { fill: rgba(255,255,255,.04); stroke: rgba(255,220,200,.45); stroke-width: 2; stroke-linejoin: round; transition: fill .4s, stroke .4s; }
+.slot.filled .gem-outline { fill: #e01838; stroke: #ffb3a8; }
+.slot.filled { filter: drop-shadow(0 0 8px rgba(255,40,60,.9)); animation: pop .6s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pop { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
+.count { font-weight: 700; font-size: 20px; letter-spacing: .08em; color: #ffe8d6; min-width: 3.2em; text-align: center; }
+#hint {
+  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  font-size: 14px; letter-spacing: .08em; color: rgba(255,235,215,.75);
+  text-shadow: 0 1px 4px #000; white-space: nowrap; transition: opacity 1.2s;
+}
+#hint.gone { opacity: 0; }
+#flash { position: fixed; inset: 0; pointer-events: none; z-index: 6; opacity: 0;
+  background: radial-gradient(circle, rgba(255,60,80,.35), rgba(255,20,40,0) 70%); transition: opacity .5s; }
+#flash.on { opacity: 1; transition: opacity .05s; }
+
+.fly-gem {
+  position: fixed; width: 36px; height: 44px; z-index: 7; pointer-events: none;
+  margin: -22px 0 0 -18px; filter: drop-shadow(0 0 12px rgba(255,40,60,1));
+  transition: left .9s cubic-bezier(.5,0,.3,1), top .9s cubic-bezier(.6,-0.4,.4,1), transform .9s ease, opacity .25s ease .85s;
+}
+
+/* ---------- victory ---------- */
+#victory {
+  position: fixed; inset: 0; z-index: 20; opacity: 0; transition: opacity 1.4s ease;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60,10,20,.75), rgba(5,3,8,.92) 70%);
+}
+#victory.show { opacity: 1; }
+#victory-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.victory-content {
+  position: absolute; left: 0; right: 0; bottom: 9vh; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 2.2vh; padding: 0 5vw;
+}
+.bravo {
+  font-family: 'Cinzel Decorative', Georgia, serif; font-weight: 900;
+  font-size: clamp(56px, 11vw, 128px); line-height: 1; letter-spacing: .04em;
+  background: linear-gradient(180deg, #fff6e0 10%, #ffc46b 55%, #d0632c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255,120,60,.55)) drop-shadow(0 4px 2px rgba(0,0,0,.7));
+  transform: scale(.6); opacity: 0;
+  transition: transform 1.3s cubic-bezier(.2,1.6,.4,1) .5s, opacity 1s ease .5s;
+}
+.victory-content p { font-size: clamp(14px, 2vw, 20px); color: #ffe3cf; letter-spacing: .06em; opacity: 0; transition: opacity 1.2s ease 1.3s; }
+#victory .btn { opacity: 0; transition: opacity 1s ease 2s, transform .25s, filter .25s; }
+#victory.show .bravo { transform: none; opacity: 1; }
+#victory.show p, #victory.show .btn { opacity: 1; }

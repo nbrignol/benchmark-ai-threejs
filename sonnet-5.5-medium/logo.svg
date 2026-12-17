@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" fill="#fff" role="img" aria-label="The Lost Castle">
+  <defs>
+    <mask id="lc-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
+      <rect width="600" height="300" fill="#fff"/>
+      <!-- porte en ogive -->
+      <path d="M287 146 V124 A13 13 0 0 1 313 124 V146 Z" fill="#000"/>
+      <!-- meurtrières -->
+      <path d="M297 104 V90 A3 3 0 0 1 303 90 V104 Z" fill="#000"/>
+      <path d="M211 112 V100 A3 3 0 0 1 217 100 V112 Z" fill="#000"/>
+      <path d="M383 112 V100 A3 3 0 0 1 389 100 V112 Z" fill="#000"/>
+      <!-- fissure dans le mur -->
+      <path d="M246 132 l5 -9 l-4 -6 l6 -8" stroke="#000" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+      <path d="M354 132 l-5 -9 l4 -6 l-6 -8" stroke="#000" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <!-- gemme flottante -->
+  <g>
+    <path d="M300 6 L314 26 L300 52 L286 26 Z"/>
+    <path d="M300 6 L300 52 M286 26 H314" stroke="#000" stroke-width="1.6" fill="none" opacity="0"/>
+    <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M262 28 H276"/><path d="M324 28 H338"/>
+      <path d="M272 10 l8 8"/><path d="M328 10 l-8 8"/>
+      <path d="M300 -2 V-2"/>
+    </g>
+    <circle cx="256" cy="28" r="2.4"/><circle cx="344" cy="28" r="2.4"/>
+  </g>
+
+  <!-- château -->
+  <g mask="url(#lc-cut)">
+    <!-- mur -->
+    <rect x="186" y="112" width="228" height="38"/>
+    <path d="M186 112 v-8 h10 v8 z M210 112 v-8 h10 v8 z M234 112 v-8 h10 v8 z M356 112 v-8 h10 v8 z M380 112 v-8 h10 v8 z M404 112 v-8 h10 v8 z"/>
+    <!-- donjon central -->
+    <rect x="263" y="74" width="74" height="76"/>
+    <path d="M263 74 v-10 h12 v10 z M284 74 v-10 h12 v10 z M304 74 v-10 h12 v10 z M325 74 v-10 h12 v10 z"/>
+    <!-- tour gauche -->
+    <rect x="196" y="88" width="42" height="62"/>
+    <path d="M190 90 H244 L217 46 Z"/>
+    <!-- tour droite -->
+    <rect x="362" y="88" width="42" height="62"/>
+    <path d="M356 90 H410 L383 46 Z"/>
+    <!-- socle -->
+    <rect x="170" y="146" width="260" height="8"/>
+  </g>
+  <!-- fanions -->
+  <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M217 46 V30"/><path d="M383 46 V30"/>
+  </g>
+  <path d="M217 30 L232 35 L217 40 Z"/>
+  <path d="M383 30 L368 35 L383 40 Z"/>
+
+  <!-- titre -->
+  <g font-family="Cinzel, 'Trajan Pro', 'Palatino Linotype', Palatino, Georgia, serif" text-anchor="middle">
+    <text x="300" y="186" font-size="22" font-weight="600" letter-spacing="16" textLength="108" lengthAdjust="spacing">THE</text>
+    <text x="300" y="244" font-size="56" font-weight="700" textLength="540" lengthAdjust="spacingAndGlyphs">LOST CASTLE</text>
+  </g>
+  <!-- filets autour de THE -->
+  <g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M190 178 H252"/><path d="M348 178 H410"/>
+  </g>
+  <path d="M182 178 l6 -5 l6 5 l-6 5 z"/>
+  <path d="M406 178 l6 -5 l6 5 l-6 5 z"/>
+
+  <!-- ornement du bas -->
+  <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M110 272 H270"/><path d="M330 272 H490"/>
+    <path d="M270 272 q10 -10 20 0 M330 272 q-10 -10 -20 0"/>
+  </g>
+  <path d="M300 262 L308 272 L300 282 L292 272 Z"/>
+  <circle cx="104" cy="272" r="3"/><circle cx="496" cy="272" r="3"/>
+</svg>
