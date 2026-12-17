@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 380" role="img" aria-label="The Lost Castle">
+  <title>The Lost Castle</title>
+  <defs>
+    <!-- Alphabet anguleux, dessiné sur une grille 40 x 80 -->
+    <path id="gT" d="M0,0H40M20,0V80"/>
+    <path id="gH" d="M0,0V80M40,0V80M0,40H40"/>
+    <path id="gE" d="M40,0H0V80H40M0,40H28"/>
+    <path id="gL" d="M0,0V80H40"/>
+    <path id="gS" d="M40,0H12L0,12V28L12,40H28L40,52V68L28,80H0"/>
+    <path id="gC" d="M40,0H12L0,12V68L12,80H40"/>
+    <path id="gA" d="M0,80V14L14,0H26L40,14V80M0,48H40"/>
+    <g id="gO">
+      <path d="M20,-2L40,22V58L20,82L0,58V22Z"/>
+      <path d="M20,26L30,40L20,54L10,40Z" fill="#fff" stroke="none"/>
+    </g>
+    <path id="star" d="M0,-8L2,-2L8,0L2,2L0,8L-2,2L-8,0L-2,-2Z"/>
+
+    <!-- Moitié gauche du château -->
+    <g id="half">
+      <path d="M306,88L331,44L356,88Z"/>
+      <path d="M329,46V24L347,30L333,36V46Z"/>
+      <path d="M315,93H347V150H315Z"/>
+      <path d="M278,150V118H288V126H297V118H309V150Z"/>
+      <path d="M351,150V112H356V150Z"/>
+    </g>
+    <mask id="cut">
+      <rect width="800" height="380" fill="#fff"/>
+      <g fill="#000">
+        <path d="M387,150V124A13,13 0 0 1 413,124V150Z"/>
+        <path d="M396,80h8v20h-8Z"/>
+        <path d="M374,94h6v14h-6ZM420,94h6v14h-6Z"/>
+        <path d="M328,104h6v16h-6ZM466,104h6v16h-6Z"/>
+        <path d="M290,134h5v10h-5ZM505,134h5v10h-5Z"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Emblème : château, lune, étoiles -->
+  <g fill="#fff" mask="url(#cut)">
+    <path d="M360,150V56H374V68H386V56H414V68H426V56H440V150Z"/>
+    <use xlink:href="#half" href="#half"/>
+    <use xlink:href="#half" href="#half" transform="translate(800 0) scale(-1 1)"/>
+  </g>
+  <g fill="#fff">
+    <path d="M512,14A22,22 0 1 0 536,46A17,17 0 1 1 512,14Z"/>
+    <use xlink:href="#star" href="#star" transform="translate(262 46)"/>
+    <use xlink:href="#star" href="#star" transform="translate(236 96) scale(.55)"/>
+    <use xlink:href="#star" href="#star" transform="translate(292 14) scale(.45)"/>
+    <use xlink:href="#star" href="#star" transform="translate(566 92) scale(.6)"/>
+    <use xlink:href="#star" href="#star" transform="translate(470 22) scale(.4)"/>
+  </g>
+
+  <!-- THE -->
+  <g fill="#fff">
+    <path d="M190,187.5H338V190.5H190Z M462,187.5H610V190.5H462Z"/>
+    <path d="M338,182L345,189L338,196L331,189Z M462,182L469,189L462,196L455,189Z"/>
+    <path d="M184,185L188,189L184,193L180,189Z M616,185L620,189L616,193L612,189Z"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter" transform="translate(365.5 172) scale(.42)">
+    <use xlink:href="#gT" href="#gT"/>
+    <use xlink:href="#gH" href="#gH" x="62"/>
+    <use xlink:href="#gE" href="#gE" x="124"/>
+  </g>
+
+  <!-- LOST CASTLE -->
+  <g fill="none" stroke="#fff" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter" transform="translate(83 234)">
+    <use xlink:href="#gL" href="#gL"/>
+    <use xlink:href="#gO" href="#gO" x="62"/>
+    <use xlink:href="#gS" href="#gS" x="124"/>
+    <use xlink:href="#gT" href="#gT" x="186"/>
+    <use xlink:href="#gC" href="#gC" x="284"/>
+    <use xlink:href="#gA" href="#gA" x="346"/>
+    <use xlink:href="#gS" href="#gS" x="408"/>
+    <use xlink:href="#gT" href="#gT" x="470"/>
+    <use xlink:href="#gL" href="#gL" x="532"/>
+    <use xlink:href="#gE" href="#gE" x="594"/>
+  </g>
+
+  <!-- Ornement bas -->
+  <g fill="#fff">
+    <path d="M230,351.5H382V354.5H230Z M418,351.5H570V354.5H418Z"/>
+    <path d="M400,342L411,353L400,364L389,353Z"/>
+    <path d="M222,348L227,353L222,358L217,353Z M578,348L583,353L578,358L573,353Z"/>
+  </g>
+</svg>
