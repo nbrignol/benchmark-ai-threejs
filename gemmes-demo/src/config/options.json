@@ -138,6 +138,24 @@
         }
       ]
     },
+    "accessory": {
+      "label": "Accessoire",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "Aucun"
+        },
+        {
+          "id": "opus-high",
+          "label": "Cercle magique autour (opus high)"
+        },
+        {
+          "id": "astra-high",
+          "label": "Cercle magique base (astra high)"
+        }
+      ]
+    },
     "bloom": {
       "label": "Bloom",
       "default": "none",

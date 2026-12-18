@@ -34,6 +34,7 @@ Décisions : code en **JavaScript** (pas de TypeScript) ; `gemmes-demo/` ne cont
    - **Validation une par une** : après chaque implémentation, on s'arrête et l'utilisateur valide avant de passer à la suivante, sauf s'il dit le contraire.
    - Code **commenté** (rôle de chaque fonction, du shader, des paramètres).
    - **Objet clé/valeur de paramètres en début de chaque fonction d'implémentation** (ex. `const params = { particleCount: 60, size: 0.05 }`, `haloSize`, intensités, vitesses…), avec un commentaire par paramètre. Ces valeurs initiales sont aussi déclarées de façon à être reprises à l'étape 6.
+5 ter. **Accessoire** : nouvelle catégorie (aucun par défaut, cercle magique autour d'opus-high avec le texte « lorem ipsum dolor sit amet », cercle magique base d'astra-high), une seule couleur, inclinés vers la caméra (`viewTilt`).
 5 bis. **URL partageable** : chaque choix du HUD met à jour la query string (`?shape=astra-high&color=blue`, seuls les écarts aux défauts, `history.replaceState`) ; ouvrir l'URL restaure la configuration. Module unique `src/state/urlState.js`, implémentations inchangées. Les futurs paramètres utilisent les clés `p.<catégorie>.<param>`.
 6. **HUD des paramètres** : transformer tous ces paramètres en contrôles HUD pour les modifier dynamiquement (les objets clé/valeur des étapes 3 à 5, dont le bloom — intensité, seuil, rayon — en sont la source). Chaque paramètre est aussi lu/écrit dans l'URL (clés `p.<catégorie>.<param>`, via `urlState.js`).
 7. à définir par l'utilisateur.

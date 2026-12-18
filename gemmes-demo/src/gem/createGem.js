@@ -3,6 +3,7 @@ import { createShape } from './shapes/index.js';
 import { createShader } from './shaders/index.js';
 import { createParticles } from './particles/index.js';
 import { createHalo } from './halos/index.js';
+import { createAccessory } from './accessories/index.js';
 import { measureShape } from './shapeMetrics.js';
 
 /**
@@ -35,6 +36,7 @@ export function createGem(config, choices, pointScale) {
 
   let particles = null;
   let halo = null;
+  let accessory = null;
   let shader = null;
 
   const colorOf = () => new THREE.Color(config.palette[choices.color]);
@@ -71,6 +73,9 @@ export function createGem(config, choices, pointScale) {
     if (category === 'halo' || effectsDependOn) {
       halo = rebuildEffect(halo, createHalo, choices.halo);
     }
+    if (category === 'accessory' || effectsDependOn) {
+      accessory = rebuildEffect(accessory, createAccessory, choices.accessory);
+    }
   }
 
   // L'inclinaison de l'axe oscille (sinus) entre `axisTilt.min` et `axisTilt.max`, en radians.
@@ -90,9 +95,10 @@ export function createGem(config, choices, pointScale) {
     shader?.update?.(time, delta);
     particles?.update?.(time, delta);
     halo?.update?.(time, delta);
+    accessory?.update?.(time, delta);
   }
 
-  ['shape', 'color', 'particles', 'halo', 'shader'].forEach(apply);
+  ['shape', 'color', 'particles', 'halo', 'accessory', 'shader'].forEach(apply);
 
   return { object: orbitPivot, apply, update };
 }

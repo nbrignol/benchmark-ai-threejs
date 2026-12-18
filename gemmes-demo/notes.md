@@ -25,6 +25,10 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 - **[opusMedium.js](src/gem/shaders/opusMedium.js)** : normale de facette par dérivées, fresnel, étincelles, `hash` par facette, `update(time)` et `params`, dans le même esprit que les autres shaders.
 - **[opusExtraHigh.js](src/gem/shaders/opusExtraHigh.js)** : mêmes motifs (normale de facette par dérivées, `hash` par facette, scintillement, bande, bord clair, respiration, `update(time)`, `params`) que opusMedium.js et opusHigh.js.
 
+### Accessoires
+- **Inclinaison vers la caméra (`viewTilt`), `update(time)`, `dispose()`, couleur choisie, objet `params`** : mêmes motifs dans [opusHigh.js](src/gem/accessories/opusHigh.js) et [astraHigh.js](src/gem/accessories/astraHigh.js) (conventions d'axe différentes : le plan d'opus fait face à +Z, les anneaux d'astra sont couchés).
+- **`#include <colorspace_fragment>`** dans le fragment shader d'opusHigh.js : même motif que les shaders et les halos.
+
 ### Bloom
 - **Chaîne de post-traitement complète** (`WebGLRenderTarget` HalfFloat avec MSAA, `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `OutputPass`, écouteur `resize`, `dispose`) : [fixed.js](src/bloom/fixed.js) et [pulsed.js](src/bloom/pulsed.js). Seule la force du bloom change entre les deux.
 
