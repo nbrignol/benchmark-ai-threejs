@@ -29,6 +29,11 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 - **Inclinaison vers la caméra (`viewTilt`), `update(time)`, `dispose()`, couleur choisie, objet `params`** : mêmes motifs dans [opusHigh.js](src/gem/accessories/opusHigh.js) et [astraHigh.js](src/gem/accessories/astraHigh.js) (conventions d'axe différentes : le plan d'opus fait face à +Z, les anneaux d'astra sont couchés).
 - **`#include <colorspace_fragment>`** dans le fragment shader d'opusHigh.js : même motif que les shaders et les halos.
 
+### Collectes
+- **Fonctions d'adoucissement** (`easeOutCubic`, `easeInBack`, `easeOutBack`) : redéfinies dans [scale.js](src/gem/collects/scale.js) et [explosion.js](src/gem/collects/explosion.js).
+- **Remise à l'échelle 1 (`dispose`), `minScale`, temps écoulé `elapsed`** : même mécanique dans les deux collectes.
+- **Particules calculées sur le CPU** (vertex/fragment shader de points, `#include <colorspace_fragment>`, calcul de la durée de vie) : proches de celles de [opusExtraHigh.js](src/gem/particles/opusExtraHigh.js) et [fableMedium.js](src/gem/particles/fableMedium.js), mais avec un système différent (CPU, au lieu du calcul dans le vertex shader).
+
 ### Bloom
 - **Chaîne de post-traitement complète** (`WebGLRenderTarget` HalfFloat avec MSAA, `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `OutputPass`, écouteur `resize`, `dispose`) : [fixed.js](src/bloom/fixed.js) et [pulsed.js](src/bloom/pulsed.js). Seule la force du bloom change entre les deux.
 

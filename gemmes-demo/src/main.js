@@ -28,6 +28,9 @@ createHud(document.getElementById('hud'), config.categories, choices, (category,
   }
 });
 
+// Un clic n'importe où sur la scène (le HUD est un autre élément : ses clics ne passent pas ici) lance la collecte.
+document.getElementById('gl').addEventListener('pointerdown', () => gem.triggerCollect());
+
 const clock = new THREE.Clock();
 stage.renderer.setAnimationLoop(() => {
   const delta = clock.getDelta();

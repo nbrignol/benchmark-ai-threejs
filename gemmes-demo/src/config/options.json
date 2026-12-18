@@ -156,6 +156,20 @@
         }
       ]
     },
+    "collect": {
+      "label": "Collecte (clic)",
+      "default": "scale",
+      "options": [
+        {
+          "id": "scale",
+          "label": "Échelle (rétrécit puis revient)"
+        },
+        {
+          "id": "explosion",
+          "label": "Explosion et onde de choc (opus high)"
+        }
+      ]
+    },
     "bloom": {
       "label": "Bloom",
       "default": "none",

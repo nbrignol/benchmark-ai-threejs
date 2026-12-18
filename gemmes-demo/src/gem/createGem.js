@@ -4,6 +4,7 @@ import { createShader } from './shaders/index.js';
 import { createParticles } from './particles/index.js';
 import { createHalo } from './halos/index.js';
 import { createAccessory } from './accessories/index.js';
+import { createCollect } from './collects/index.js';
 import { measureShape } from './shapeMetrics.js';
 
 /**
@@ -38,6 +39,7 @@ export function createGem(config, choices, pointScale) {
   let halo = null;
   let accessory = null;
   let shader = null;
+  let collect = null;
 
   const colorOf = () => new THREE.Color(config.palette[choices.color]);
   const context = () => ({ color: colorOf(), shape: measureShape(mesh.geometry), pointScale, mesh });
@@ -76,6 +78,11 @@ export function createGem(config, choices, pointScale) {
     if (category === 'accessory' || effectsDependOn) {
       accessory = rebuildEffect(accessory, createAccessory, choices.accessory);
     }
+    // La collecte agit sur tout le groupe `root` ; certaines (explosion) dépendent de la couleur et de la forme.
+    if (category === 'collect' || effectsDependOn) {
+      collect?.dispose?.();
+      collect = createCollect(choices.collect, { target: root, ...context() });
+    }
   }
 
   // L'inclinaison de l'axe oscille (sinus) entre `axisTilt.min` et `axisTilt.max`, en radians.
@@ -96,9 +103,13 @@ export function createGem(config, choices, pointScale) {
     particles?.update?.(time, delta);
     halo?.update?.(time, delta);
     accessory?.update?.(time, delta);
+    collect?.update?.(time, delta);
   }
 
-  ['shape', 'color', 'particles', 'halo', 'accessory', 'shader'].forEach(apply);
+  ['shape', 'color', 'particles', 'halo', 'accessory', 'collect', 'shader'].forEach(apply);
 
-  return { object: orbitPivot, apply, update };
+  /** Lance la collecte choisie (animation de disparition puis de retour) ; sans effet si elle est déjà en cours. */
+  const triggerCollect = () => collect?.start();
+
+  return { object: orbitPivot, apply, update, triggerCollect };
 }
