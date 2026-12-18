@@ -86,6 +86,10 @@
         {
           "id": "none",
           "label": "Aucun"
+        },
+        {
+          "id": "astra-medium",
+          "label": "Débris octaédriques en spirale (astra medium)"
         }
       ]
     },

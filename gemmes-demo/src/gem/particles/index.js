@@ -1,7 +1,10 @@
+import { createAstraMediumParticles } from './astraMedium.js';
+
 // Une entrée par effet de particules : id → fonction qui renvoie { object, update?, dispose? }.
 // 'none' ne crée rien.
 const PARTICLES = {
-  none: () => null,
+  'none': () => null,
+  'astra-medium': createAstraMediumParticles,
 };
 
 /** Dispatch : crée l'effet de particules `id` (ou null). */

@@ -3,10 +3,11 @@ import { createShape } from './shapes/index.js';
 import { createMaterial } from './shaders/index.js';
 import { createParticles } from './particles/index.js';
 import { createHalo } from './halos/index.js';
+import { measureShape } from './shapeMetrics.js';
 
 /**
- * Assemble la gemme : un pivot incliné qui tourne, contenant la forme,
- * plus les particules et le halo éventuels.
+ * Assemble la gemme : une racine inclinée, contenant le pivot qui tourne (la forme)
+ * et les effets (particules, halo) qui ne tournent pas avec la forme.
  * `config` est le JSON général ; `choices` les options sélectionnées par catégorie.
  */
 export function createGem(config, choices) {
@@ -25,32 +26,36 @@ export function createGem(config, choices) {
   let halo = null;
 
   const colorOf = () => new THREE.Color(config.palette[choices.color]);
-  const context = () => ({ color: colorOf(), mesh });
+  const context = () => ({ color: colorOf(), shape: measureShape(mesh.geometry), mesh });
 
   function rebuildMesh() {
     mesh.geometry?.dispose();
     mesh.material?.dispose();
-    mesh.geometry = createShape(choices.shape, context());
-    mesh.material = createMaterial(choices.shader, context());
+    // Ici on n'utilise que la couleur : la géométrie est en cours de remplacement et ne peut pas encore être mesurée.
+    const color = colorOf();
+    mesh.geometry = createShape(choices.shape, { color });
+    mesh.material = createMaterial(choices.shader, { color });
   }
 
   function rebuildEffect(current, create, id) {
     if (current) {
-      pivot.remove(current.object);
+      root.remove(current.object);
       current.dispose?.();
     }
     const next = create(id, context());
-    if (next) pivot.add(next.object);
+    if (next) root.add(next.object);
     return next;
   }
 
   /** Reconstruit ce qui dépend de la catégorie modifiée. */
   function apply(category) {
     if (category === 'shape' || category === 'shader' || category === 'color') rebuildMesh();
-    if (category === 'particles' || category === 'color') {
+    // Les effets dépendent de la couleur et des dimensions de la forme : on les reconstruit aussi à ce moment.
+    const effectsDependOn = category === 'color' || category === 'shape';
+    if (category === 'particles' || effectsDependOn) {
       particles = rebuildEffect(particles, createParticles, choices.particles);
     }
-    if (category === 'halo' || category === 'color') {
+    if (category === 'halo' || effectsDependOn) {
       halo = rebuildEffect(halo, createHalo, choices.halo);
     }
   }
