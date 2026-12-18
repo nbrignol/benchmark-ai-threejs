@@ -8,9 +8,10 @@ import { measureShape } from './shapeMetrics.js';
 /**
  * Assemble la gemme : une racine inclinée, contenant le pivot qui tourne (la forme)
  * et les effets (particules, halo) qui ne tournent pas avec la forme.
- * `config` est le JSON général ; `choices` les options sélectionnées par catégorie.
+ * `config` est le JSON général ; `choices` les options sélectionnées par catégorie ;
+ * `pointScale` ({ value }) est maintenu par la scène pour dimensionner les points des effets.
  */
-export function createGem(config, choices) {
+export function createGem(config, choices, pointScale) {
   const { rotationSpeed, axisTilt } = config.scene;
 
   // Le groupe externe incline l'axe, le pivot interne tourne autour de cet axe.
@@ -26,7 +27,7 @@ export function createGem(config, choices) {
   let halo = null;
 
   const colorOf = () => new THREE.Color(config.palette[choices.color]);
-  const context = () => ({ color: colorOf(), shape: measureShape(mesh.geometry), mesh });
+  const context = () => ({ color: colorOf(), shape: measureShape(mesh.geometry), pointScale, mesh });
 
   function rebuildMesh() {
     mesh.geometry?.dispose();

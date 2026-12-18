@@ -90,6 +90,10 @@
         {
           "id": "astra-medium",
           "label": "Débris octaédriques en spirale (astra medium)"
+        },
+        {
+          "id": "fable-medium",
+          "label": "Étincelles scintillantes (fable medium)"
         }
       ]
     },

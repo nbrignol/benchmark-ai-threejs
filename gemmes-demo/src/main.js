@@ -10,7 +10,7 @@ const choices = Object.fromEntries(
 );
 
 const stage = createScene(document.getElementById('gl'), config.scene);
-const gem = createGem(config, choices);
+const gem = createGem(config, choices, stage.pointScale);
 stage.scene.add(gem.object);
 
 createHud(document.getElementById('hud'), config.categories, (category, optionId) => {

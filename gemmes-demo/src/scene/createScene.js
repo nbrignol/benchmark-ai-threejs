@@ -18,17 +18,21 @@ export function createScene(canvas, sceneConfig) {
 
   addLights(scene, sceneConfig.light);
 
+  // Pixels par unité monde à 1 de profondeur : sert aux effets en `gl_PointSize` pour avoir une taille cohérente avec la caméra.
+  const pointScale = { value: 1 };
+
   function resize() {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    pointScale.value = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(fov / 2)));
   }
   window.addEventListener('resize', resize);
   resize();
 
   const render = () => renderer.render(scene, camera);
 
-  return { scene, camera, renderer, render };
+  return { scene, camera, renderer, render, pointScale };
 }
 
 /** Ajoute une lumière ambiante et une lumière directionnelle, fixes dans la scène (la gemme tourne devant). */
