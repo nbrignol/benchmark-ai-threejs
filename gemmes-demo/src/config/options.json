@@ -94,6 +94,10 @@
         {
           "id": "fable-medium",
           "label": "Étincelles scintillantes (fable medium)"
+        },
+        {
+          "id": "opus-extra-high",
+          "label": "Étincelles en étoile (opus extra high)"
         }
       ]
     },
@@ -104,6 +108,10 @@
         {
           "id": "none",
           "label": "Aucun"
+        },
+        {
+          "id": "astra-high",
+          "label": "Deux disques lumineux (astra high)"
         }
       ]
     },
