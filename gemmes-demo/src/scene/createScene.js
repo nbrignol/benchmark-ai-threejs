@@ -16,6 +16,8 @@ export function createScene(canvas, sceneConfig) {
   camera.position.set(0, 0, distance);
   camera.lookAt(0, 0, 0);
 
+  addLights(scene, sceneConfig.light);
+
   function resize() {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
@@ -27,4 +29,13 @@ export function createScene(canvas, sceneConfig) {
   const render = () => renderer.render(scene, camera);
 
   return { scene, camera, renderer, render };
+}
+
+/** Ajoute une lumière ambiante et une lumière directionnelle, fixes dans la scène (la gemme tourne devant). */
+function addLights(scene, { ambient, directional }) {
+  scene.add(new THREE.AmbientLight(0xffffff, ambient.intensity));
+
+  const sun = new THREE.DirectionalLight(0xffffff, directional.intensity);
+  sun.position.set(...directional.position);
+  scene.add(sun);
 }

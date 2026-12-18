@@ -3,7 +3,14 @@
     "background": "#090a12",
     "rotationSpeed": 0.6,
     "axisTilt": 0.35,
-    "camera": { "fov": 40, "distance": 4 }
+    "camera": {
+      "fov": 40,
+      "distance": 4
+    },
+    "light": {
+      "ambient": { "intensity": 0.6 },
+      "directional": { "intensity": 2.5, "position": [2, 3, 4] }
+    }
   },
   "palette": {
     "red": "#e0102a",
@@ -16,38 +23,90 @@
       "label": "Forme",
       "default": "cube",
       "options": [
-        { "id": "cube", "label": "Cube" }
+        {
+          "id": "cube",
+          "label": "Cube"
+        },
+        {
+          "id": "low-poly-sphere",
+          "label": "Sphère low poly"
+        },
+        {
+          "id": "astra-medium",
+          "label": "Octaèdre étiré (astra medium)"
+        },
+        {
+          "id": "astra-high",
+          "label": "Ruby 3 anneaux (astra high)"
+        },
+        {
+          "id": "fable-medium",
+          "label": "Lathe 6 facettes (fable medium)"
+        },
+        {
+          "id": "opus-medium",
+          "label": "Brillant 8 facettes (opus medium)"
+        },
+        {
+          "id": "opus-medium-bis",
+          "label": "Brillant 8 facettes effilé (opus medium bis)"
+        },
+        {
+          "id": "opus-extra-high",
+          "label": "Brillant taillé main (opus extra high)"
+        }
       ]
     },
     "color": {
       "label": "Couleur",
       "default": "red",
       "options": [
-        { "id": "red", "label": "Rouge" },
-        { "id": "green", "label": "Vert" },
-        { "id": "blue", "label": "Bleu" },
-        { "id": "white", "label": "Blanc" }
+        {
+          "id": "red",
+          "label": "Rouge"
+        },
+        {
+          "id": "green",
+          "label": "Vert"
+        },
+        {
+          "id": "blue",
+          "label": "Bleu"
+        },
+        {
+          "id": "white",
+          "label": "Blanc"
+        }
       ]
     },
     "particles": {
       "label": "Particules",
       "default": "none",
       "options": [
-        { "id": "none", "label": "Aucun" }
+        {
+          "id": "none",
+          "label": "Aucun"
+        }
       ]
     },
     "halo": {
       "label": "Halo",
       "default": "none",
       "options": [
-        { "id": "none", "label": "Aucun" }
+        {
+          "id": "none",
+          "label": "Aucun"
+        }
       ]
     },
     "shader": {
       "label": "Shader / texture",
       "default": "flat",
       "options": [
-        { "id": "flat", "label": "Flat (couleur unie)" }
+        {
+          "id": "flat",
+          "label": "Flat (couleur unie, facettes éclairées)"
+        }
       ]
     }
   }
