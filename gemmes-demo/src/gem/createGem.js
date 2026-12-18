@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createShape } from './shapes/index.js';
-import { createMaterial } from './shaders/index.js';
+import { createShader } from './shaders/index.js';
 import { createParticles } from './particles/index.js';
 import { createHalo } from './halos/index.js';
 import { measureShape } from './shapeMetrics.js';
@@ -25,6 +25,7 @@ export function createGem(config, choices, pointScale) {
 
   let particles = null;
   let halo = null;
+  let shader = null;
 
   const colorOf = () => new THREE.Color(config.palette[choices.color]);
   const context = () => ({ color: colorOf(), shape: measureShape(mesh.geometry), pointScale, mesh });
@@ -32,10 +33,11 @@ export function createGem(config, choices, pointScale) {
   function rebuildMesh() {
     mesh.geometry?.dispose();
     mesh.material?.dispose();
-    // Ici on n'utilise que la couleur : la géométrie est en cours de remplacement et ne peut pas encore être mesurée.
     const color = colorOf();
     mesh.geometry = createShape(choices.shape, { color });
-    mesh.material = createMaterial(choices.shader, { color });
+    // Le shader a besoin des dimensions de la forme : on le crée une fois la géométrie en place.
+    shader = createShader(choices.shader, { color, shape: measureShape(mesh.geometry) });
+    mesh.material = shader.material;
   }
 
   function rebuildEffect(current, create, id) {
@@ -63,6 +65,7 @@ export function createGem(config, choices, pointScale) {
 
   function update(time, delta) {
     pivot.rotation.y += rotationSpeed * delta;
+    shader?.update?.(time, delta);
     particles?.update?.(time, delta);
     halo?.update?.(time, delta);
   }

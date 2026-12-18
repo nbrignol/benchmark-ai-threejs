@@ -12,15 +12,12 @@ function ringPoint(index, radius, y) {
 
 /**
  * Forme « astra-high » : rubis à 3 anneaux de facettes décalés (source : astra-6.3-high).
- * L'attribut `edge` (coordonnées barycentriques) sert aux shaders qui dessinent les arêtes.
  */
 export function createAstraHighGeometry() {
   const positions = [];
-  const edges = [];
 
   const addFace = (a, b, c) => {
     positions.push(...a, ...b, ...c);
-    edges.push(1, 0, 0, 0, 1, 0, 0, 0, 1);
   };
 
   for (let i = 0; i < SIDES; i++) {
@@ -36,7 +33,6 @@ export function createAstraHighGeometry() {
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('edge', new THREE.Float32BufferAttribute(edges, 3));
   geometry.computeVertexNormals();
   return geometry;
 }

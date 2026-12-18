@@ -153,6 +153,22 @@
         {
           "id": "flat",
           "label": "Flat (couleur unie, facettes éclairées)"
+        },
+        {
+          "id": "astra-medium",
+          "label": "Bord clair et reflet qui défile (astra medium)"
+        },
+        {
+          "id": "astra-high",
+          "label": "Arêtes lumineuses et bande de lumière (astra high)"
+        },
+        {
+          "id": "fable-medium",
+          "label": "Réfraction par facette et cœur pulsé (fable medium)"
+        },
+        {
+          "id": "opus-high",
+          "label": "Nuage tourbillonnant et veines (opus high)"
         }
       ]
     }

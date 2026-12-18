@@ -32,9 +32,21 @@ function normalizeGeometry(geometry) {
   return geometry;
 }
 
-/** Dispatch : crée la géométrie de la forme `id`, normalisée. */
+/**
+ * Prépare les facettes pour les shaders qui dessinent des arêtes : géométrie non indexée (chaque triangle a ses
+ * propres sommets) + attribut `edge` = coordonnées barycentriques du sommet dans son triangle ((1,0,0), (0,1,0), (0,0,1)).
+ */
+function addFacetCoordinates(geometry) {
+  const facets = geometry.index ? geometry.toNonIndexed() : geometry;
+  const triangleCount = facets.attributes.position.count / 3;
+  const edge = Array.from({ length: triangleCount }, () => [1, 0, 0, 0, 1, 0, 0, 0, 1]).flat();
+  facets.setAttribute('edge', new THREE.Float32BufferAttribute(edge, 3));
+  return facets;
+}
+
+/** Dispatch : crée la géométrie de la forme `id`, normalisée et prête pour les shaders (facettes non indexées + `edge`). */
 export function createShape(id, ctx) {
   const create = SHAPES[id];
   if (!create) throw new Error(`Forme inconnue : ${id}`);
-  return normalizeGeometry(create(ctx));
+  return addFacetCoordinates(normalizeGeometry(create(ctx)));
 }

@@ -16,6 +16,12 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 - **Billboard reculé derrière la gemme** (vertex shader : centre projeté, coins déplacés dans le plan écran, recul de `uPushBack` le long du rayon de vue + compensation de perspective) : [astraHigh.js](src/gem/halos/astraHigh.js) et [fableMedium.js](src/gem/halos/fableMedium.js). Évite le scintillement d'un plan qui couperait la gemme.
 - **Couleur, `#include <colorspace_fragment>`, `dispose()`** : mêmes motifs que dans les particules.
 
+### Shaders
+- **Normale de facette par dérivées d'écran** (`normalize(cross(dFdx(vView), dFdy(vView)))`) : facettes nettes quelle que soit la forme, dans [astraMedium.js](src/gem/shaders/astraMedium.js), [astraHigh.js](src/gem/shaders/astraHigh.js) et [fableMedium.js](src/gem/shaders/fableMedium.js).
+- **Bord clair (fresnel), reflet net (`pow(dot(reflected, lumière), 14)`), voile `pow(facette, n)`, `update(time)` qui pousse `uTime`** : répétés dans les trois shaders.
+- **Couleur éclaircie, `#include <colorspace_fragment>`, objet `params`** : mêmes motifs que dans les particules et les halos.
+- **Normale de facette par dérivées** aussi dans [opusHigh.js](src/gem/shaders/opusHigh.js) (en plus, version dans le repère de la forme pour l'identifiant de facette), avec fresnel, reflets et `update(time)` comme ci-dessus.
+
 ### Bloom
 - **Chaîne de post-traitement complète** (`WebGLRenderTarget` HalfFloat avec MSAA, `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `OutputPass`, écouteur `resize`, `dispose`) : [fixed.js](src/bloom/fixed.js) et [pulsed.js](src/bloom/pulsed.js). Seule la force du bloom change entre les deux.
 
