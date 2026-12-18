@@ -22,6 +22,6 @@ adaptations marquées `[gemmes]`) + un `index.js` qui expose le même contrat :
 | sonnet-bis | sonnet-5.5-medium-bis | tourbillon 3D, spéculaire | flash + vol en arc vers le HUD | 3 gemmes rebondissantes |
 | by-step | sonnet-5.5-medium-by-step | tourbillon interne, éclats, fresnel | vol vers la caméra, burst + onde | 3 gemmes + rayons + confettis |
 
-Non repris : `sonnet-5.5-medium-manual` (pas encore de gemmes). Décor de niveau, lumières de donjon, sons et HUD ne sont pas repris.
+Non repris : Décor de niveau, lumières de donjon, sons et HUD ne sont pas repris.
 Le bloom, le tone mapping et l'échelle des points sont communs (`js/main.js`), le reste vient des variantes.
 `fable-hard` et `opus-xh` sont des scripts classiques (`window.LC`) chargés isolément par `js/common.js`.

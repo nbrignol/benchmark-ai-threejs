@@ -1,0 +1,54 @@
+{
+  "scene": {
+    "background": "#090a12",
+    "rotationSpeed": 0.6,
+    "axisTilt": 0.35,
+    "camera": { "fov": 40, "distance": 4 }
+  },
+  "palette": {
+    "red": "#e0102a",
+    "green": "#18c24a",
+    "blue": "#2a5cff",
+    "white": "#ffffff"
+  },
+  "categories": {
+    "shape": {
+      "label": "Forme",
+      "default": "cube",
+      "options": [
+        { "id": "cube", "label": "Cube" }
+      ]
+    },
+    "color": {
+      "label": "Couleur",
+      "default": "red",
+      "options": [
+        { "id": "red", "label": "Rouge" },
+        { "id": "green", "label": "Vert" },
+        { "id": "blue", "label": "Bleu" },
+        { "id": "white", "label": "Blanc" }
+      ]
+    },
+    "particles": {
+      "label": "Particules",
+      "default": "none",
+      "options": [
+        { "id": "none", "label": "Aucun" }
+      ]
+    },
+    "halo": {
+      "label": "Halo",
+      "default": "none",
+      "options": [
+        { "id": "none", "label": "Aucun" }
+      ]
+    },
+    "shader": {
+      "label": "Shader / texture",
+      "default": "flat",
+      "options": [
+        { "id": "flat", "label": "Flat (couleur unie)" }
+      ]
+    }
+  }
+}
