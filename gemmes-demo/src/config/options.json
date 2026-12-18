@@ -2,7 +2,21 @@
   "scene": {
     "background": "#090a12",
     "rotationSpeed": 0.6,
-    "axisTilt": 0.35,
+    "axisTilt": {
+      "min": -0.3,
+      "max": 0.3,
+      "speed": 0.5
+    },
+    "motion": {
+      "float": {
+        "amplitude": 0.08,
+        "speed": 0.8
+      },
+      "orbit": {
+        "radius": 0.35,
+        "speed": 0.4
+      }
+    },
     "camera": {
       "fov": 40,
       "distance": 4
@@ -30,12 +44,8 @@
   "categories": {
     "shape": {
       "label": "Forme",
-      "default": "cube",
+      "default": "low-poly-sphere",
       "options": [
-        {
-          "id": "cube",
-          "label": "Cube"
-        },
         {
           "id": "low-poly-sphere",
           "label": "Sphère low poly"
@@ -169,6 +179,18 @@
         {
           "id": "opus-high",
           "label": "Nuage tourbillonnant et veines (opus high)"
+        },
+        {
+          "id": "opus-high-volume",
+          "label": "Nuage et veines en volume (opus high, ellipsoïde)"
+        },
+        {
+          "id": "opus-medium",
+          "label": "Facettes qui miroitent et bandes magiques (opus medium)"
+        },
+        {
+          "id": "opus-extra-high",
+          "label": "Lumière interne et bande qui balaie (opus extra high)"
         }
       ]
     }

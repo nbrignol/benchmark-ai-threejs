@@ -8,17 +8,27 @@ import { measureShape } from './shapeMetrics.js';
 /**
  * Assemble la gemme : une racine inclinée, contenant le pivot qui tourne (la forme)
  * et les effets (particules, halo) qui ne tournent pas avec la forme.
+ * Toute la racine (forme et effets) flotte lentement et tourne autour d'un point voisin (« orbite »).
  * `config` est le JSON général ; `choices` les options sélectionnées par catégorie ;
  * `pointScale` ({ value }) est maintenu par la scène pour dimensionner les points des effets.
  */
 export function createGem(config, choices, pointScale) {
-  const { rotationSpeed, axisTilt } = config.scene;
+  const { rotationSpeed, axisTilt, motion } = config.scene;
+  const { float, orbit } = motion;
 
-  // Le groupe externe incline l'axe, le pivot interne tourne autour de cet axe.
+  // Le groupe externe incline l'axe (l'inclinaison oscille, voir `updateTilt`), le pivot interne tourne autour de cet axe.
   const root = new THREE.Group();
-  root.rotation.z = axisTilt;
   const pivot = new THREE.Group();
   root.add(pivot);
+
+  // Mouvement d'ensemble : `orbitPivot` tourne autour de l'axe Y passant par l'origine ;
+  // `carrier` est décalé de `orbit.radius` (la gemme tourne donc autour d'un point voisin)
+  // et porte aussi le flottement vertical.
+  const orbitPivot = new THREE.Group();
+  const carrier = new THREE.Group();
+  carrier.position.x = orbit.radius;
+  orbitPivot.add(carrier);
+  carrier.add(root);
 
   const mesh = new THREE.Mesh();
   pivot.add(mesh);
@@ -63,8 +73,20 @@ export function createGem(config, choices, pointScale) {
     }
   }
 
+  // L'inclinaison de l'axe oscille (sinus) entre `axisTilt.min` et `axisTilt.max`, en radians.
+  function updateTilt(time) {
+    const middle = (axisTilt.min + axisTilt.max) / 2;
+    const amplitude = (axisTilt.max - axisTilt.min) / 2;
+    root.rotation.z = middle + Math.sin(time * axisTilt.speed) * amplitude;
+  }
+
   function update(time, delta) {
+    updateTilt(time);
     pivot.rotation.y += rotationSpeed * delta;
+    orbitPivot.rotation.y += orbit.speed * delta;
+    carrier.position.y = Math.sin(time * float.speed) * float.amplitude;
+    // Contre-rotation : la gemme glisse sur son cercle en gardant l'inclinaison d'origine face à la caméra.
+    carrier.rotation.y = -orbitPivot.rotation.y;
     shader?.update?.(time, delta);
     particles?.update?.(time, delta);
     halo?.update?.(time, delta);
@@ -72,5 +94,5 @@ export function createGem(config, choices, pointScale) {
 
   ['shape', 'color', 'particles', 'halo', 'shader'].forEach(apply);
 
-  return { object: root, apply, update };
+  return { object: orbitPivot, apply, update };
 }

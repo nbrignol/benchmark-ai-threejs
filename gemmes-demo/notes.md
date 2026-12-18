@@ -21,6 +21,9 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 - **Bord clair (fresnel), reflet net (`pow(dot(reflected, lumière), 14)`), voile `pow(facette, n)`, `update(time)` qui pousse `uTime`** : répétés dans les trois shaders.
 - **Couleur éclaircie, `#include <colorspace_fragment>`, objet `params`** : mêmes motifs que dans les particules et les halos.
 - **Normale de facette par dérivées** aussi dans [opusHigh.js](src/gem/shaders/opusHigh.js) (en plus, version dans le repère de la forme pour l'identifiant de facette), avec fresnel, reflets et `update(time)` comme ci-dessus.
+- **[opusHighVolume.js](src/gem/shaders/opusHighVolume.js) est une variante de [opusHigh.js](src/gem/shaders/opusHigh.js)** : bruit (`hash13`, `vnoise`, `fbm`, 3 octaves au lieu de 4), reflets, scintillement, bord clair, anneaux et `params` sont dupliqués ; seule change la lecture du nuage (marche dans un ellipsoïde au lieu de la surface).
+- **[opusMedium.js](src/gem/shaders/opusMedium.js)** : normale de facette par dérivées, fresnel, étincelles, `hash` par facette, `update(time)` et `params`, dans le même esprit que les autres shaders.
+- **[opusExtraHigh.js](src/gem/shaders/opusExtraHigh.js)** : mêmes motifs (normale de facette par dérivées, `hash` par facette, scintillement, bande, bord clair, respiration, `update(time)`, `params`) que opusMedium.js et opusHigh.js.
 
 ### Bloom
 - **Chaîne de post-traitement complète** (`WebGLRenderTarget` HalfFloat avec MSAA, `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `OutputPass`, écouteur `resize`, `dispose`) : [fixed.js](src/bloom/fixed.js) et [pulsed.js](src/bloom/pulsed.js). Seule la force du bloom change entre les deux.
