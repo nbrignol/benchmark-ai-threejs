@@ -165,6 +165,7 @@ export function createExplosionCollect({ target, color, shape, pointScale }) {
     implodeSpinSpeed: 28,     // vitesse de rotation pendant l'implosion, en rad/s
     swellScale: 1.25,         // échelle maximale du gonflement (1 = taille normale)
     minScale: 0.0001,         // échelle « zéro » : évite une matrice nulle, qui casserait certains shaders
+    hideBelowScale: 0.02,     // sous cette échelle, le groupe est masqué (la taille des points ne suit pas l'échelle : ils laisseraient un éclat)
     referenceSize: 0.45,      // taille de la gemme d'origine, pour ramener l'explosion à la forme courante
     speedFactor: 0.5,         // multiplicateur de la portée de l'explosion (1 = proportionnelle à la gemme d'origine)
     particleCount: 170,       // particules projetées dans toutes les directions
@@ -213,6 +214,12 @@ export function createExplosionCollect({ target, color, shape, pointScale }) {
     const swellProgress = Math.min(1, t / params.swellDuration);
     const speed = t < params.swellDuration ? swellProgress * swellProgress * params.swellSpinSpeed : params.implodeSpinSpeed;
     target.rotation.y += speed * delta;
+  }
+
+  // Applique l'échelle et masque complètement le groupe quand elle est quasi nulle.
+  function setScale(scale) {
+    target.scale.setScalar(Math.max(params.minScale, scale));
+    target.visible = scale > params.hideBelowScale;
   }
 
   // Racine de la scène : l'explosion y est ajoutée, pour ne pas subir l'échelle du groupe ni le mouvement de la gemme.
@@ -316,9 +323,10 @@ export function createExplosionCollect({ target, color, shape, pointScale }) {
       removeEffects();
       target.scale.setScalar(1);
       target.rotation.y = 0;
+      target.visible = true;
       return;
     }
-    target.scale.setScalar(Math.max(params.minScale, scaleAt(elapsed)));
+    setScale(scaleAt(elapsed));
   }
 
   // Remet le groupe à sa taille normale et retire l'explosion si on change de collecte en pleine animation.
@@ -327,6 +335,7 @@ export function createExplosionCollect({ target, color, shape, pointScale }) {
     removeEffects();
     target.scale.setScalar(1);
     target.rotation.y = 0;
+    target.visible = true;
   };
 
   return { start, update, dispose };

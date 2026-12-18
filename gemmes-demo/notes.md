@@ -31,7 +31,8 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 
 ### Collectes
 - **Fonctions d'adoucissement** (`easeOutCubic`, `easeInBack`, `easeOutBack`) : redéfinies dans [scale.js](src/gem/collects/scale.js) et [explosion.js](src/gem/collects/explosion.js).
-- **Remise à l'échelle 1 (`dispose`), `minScale`, temps écoulé `elapsed`** : même mécanique dans les deux collectes.
+- **Remise à l'échelle 1 (`dispose`), `minScale`, temps écoulé `elapsed`, recherche de la racine de la scène (`sceneRoot`), retrait des objets créés à la fin** : même mécanique dans [scale.js](src/gem/collects/scale.js), [explosion.js](src/gem/collects/explosion.js) et [fableMedium.js](src/gem/collects/fableMedium.js) (qui redéfinit aussi `easeOutBack`).
+- **Étincelles** : le disque flou en fragment shader et `#include <colorspace_fragment>` se retrouvent dans fableMedium.js (collecte) et les particules de [fableMedium.js](src/gem/particles/fableMedium.js).
 - **Particules calculées sur le CPU** (vertex/fragment shader de points, `#include <colorspace_fragment>`, calcul de la durée de vie) : proches de celles de [opusExtraHigh.js](src/gem/particles/opusExtraHigh.js) et [fableMedium.js](src/gem/particles/fableMedium.js), mais avec un système différent (CPU, au lieu du calcul dans le vertex shader).
 
 ### Bloom

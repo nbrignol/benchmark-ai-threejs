@@ -167,6 +167,10 @@
         {
           "id": "explosion",
           "label": "Explosion et onde de choc (opus high)"
+        },
+        {
+          "id": "fable-medium",
+          "label": "Envol vers la caméra et gerbe (fable medium)"
         }
       ]
     },

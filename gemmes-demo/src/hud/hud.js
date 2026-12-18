@@ -12,7 +12,7 @@ export function createHud(container, categories, choices, onChange) {
 
 function createSection(categoryId, category, selectedId, onChange) {
   const section = document.createElement('details');
-  section.open = true;
+  section.open = false; // toutes les sections sont repliées au chargement de la page
 
   const title = document.createElement('summary');
   title.textContent = category.label;

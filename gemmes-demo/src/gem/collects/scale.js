@@ -15,6 +15,7 @@ export function createScaleCollect({ target }) {
     hiddenDuration: 0.8,   // durée pendant laquelle le groupe reste invisible, en secondes
     growDuration: 0.6,     // durée du retour à la taille normale, en secondes (total = 2 s)
     minScale: 0.0001,      // échelle « zéro » : évite une matrice nulle, qui casserait certains shaders
+    hideBelowScale: 0.02,  // sous cette échelle, le groupe est masqué (la taille des points ne suit pas l'échelle : ils laisseraient un éclat)
   };
 
   const total = params.shrinkDuration + params.hiddenDuration + params.growDuration;
@@ -28,6 +29,12 @@ export function createScaleCollect({ target }) {
     return easeOutBack((t - hiddenEnd) / params.growDuration);
   }
 
+  // Applique l'échelle et masque complètement le groupe quand elle est quasi nulle.
+  function setScale(scale) {
+    target.scale.setScalar(Math.max(params.minScale, scale));
+    target.visible = scale > params.hideBelowScale;
+  }
+
   const start = () => { if (elapsed === null) elapsed = 0; };
 
   function update(time, delta) {
@@ -36,13 +43,14 @@ export function createScaleCollect({ target }) {
     if (elapsed >= total) {
       elapsed = null;
       target.scale.setScalar(1);
+      target.visible = true;
       return;
     }
-    target.scale.setScalar(Math.max(params.minScale, scaleAt(elapsed)));
+    setScale(scaleAt(elapsed));
   }
 
   // Remet le groupe à sa taille normale si on change de collecte en pleine animation.
-  const dispose = () => { elapsed = null; target.scale.setScalar(1); };
+  const dispose = () => { elapsed = null; target.scale.setScalar(1); target.visible = true; };
 
   return { start, update, dispose };
 }
