@@ -12,10 +12,15 @@ Chaque implémentation (forme, particules, halo, shader) est **indépendante** :
 - **Mise en place commune** : `sparks.frustumCulled = false`, `update(time)` et `dispose()`, dans les trois effets.
 - **Disque/étoile flou en fragment shader** : `smoothstep` en disque (fableMedium.js) et `starShape` (opusExtraHigh.js), deux variantes d'un même sprite de point lumineux.
 
+### Halos
+- **Billboard reculé derrière la gemme** (vertex shader : centre projeté, coins déplacés dans le plan écran, recul de `uPushBack` le long du rayon de vue + compensation de perspective) : [astraHigh.js](src/gem/halos/astraHigh.js) et [fableMedium.js](src/gem/halos/fableMedium.js). Évite le scintillement d'un plan qui couperait la gemme.
+- **Couleur, `#include <colorspace_fragment>`, `dispose()`** : mêmes motifs que dans les particules.
+
+### Bloom
+- **Chaîne de post-traitement complète** (`WebGLRenderTarget` HalfFloat avec MSAA, `EffectComposer`, `RenderPass`, `UnrealBloomPass`, `OutputPass`, écouteur `resize`, `dispose`) : [fixed.js](src/bloom/fixed.js) et [pulsed.js](src/bloom/pulsed.js). Seule la force du bloom change entre les deux.
+
 ### Formes
 - **Profil tourné (`LatheGeometry`)** : tableau de `[rayon, hauteur]` converti en `Vector2`.
   - [fableMedium.js](src/gem/shapes/fableMedium.js), [opusMedium.js](src/gem/shapes/opusMedium.js), [opusMediumBis.js](src/gem/shapes/opusMediumBis.js).
 - **Anneau de points autour de l'axe Y** : `ringPoint` dans [astraHigh.js](src/gem/shapes/astraHigh.js) et `ring` dans [opusExtraHigh.js](src/gem/shapes/opusExtraHigh.js) (même idée, signatures différentes).
 
-## Fichier orphelin
-- [seededPoints.js](src/gem/particles/seededPoints.js) : créé pour factoriser `createSeededPoints`, puis abandonné. Plus aucun import ne le référence. À supprimer à la main (les suppressions de fichiers sont interdites à Claude).

@@ -8,8 +8,8 @@ Dans une session précédente, on a extrait ces gemmes dans le dossier `gemmes/`
 ## Context
 La galerie `gemmes/` (12 variantes) existe déjà. On crée un nouveau projet à la racine, `gemmes-demo/` : une seule gemme, un HUD HTML à plusieurs niveaux, un choix (bouton radio) par catégorie, les catégories se cumulent. Tout ce dont le projet a besoin vit dans ce dossier. Build avec **Vite**, **Three.js importé via npm** (plus de CDN ni d'import map).
 
-Catégories : forme (cube, sphère low poly, astra-medium, astra-high, fable-medium, opus-medium, opus-medium-bis, opus-extra-high) · couleur (rouge, vert, bleu, blanc ; teinte gemme, particules, halo et shader) · particules (aucun, astra-medium, fable-medium, opus-extra-high) · halo (aucun, astra-high, rayons fable-medium, bloom) · shader/texture (flat = couleur unie, astra-medium, astra-high, fable-medium, opus-high, opus-medium, opus-extra-high).
-Défaut : cube, rouge, aucun, aucun, flat. L'effet au clic viendra plus tard.
+Catégories : forme (cube, sphère low poly, astra-medium, astra-high, fable-medium, opus-medium, opus-medium-bis, opus-extra-high) · couleur (rouge, vert, bleu, blanc ; teinte gemme, particules, halo et shader) · particules (aucun, astra-medium, fable-medium, opus-extra-high) · halo (aucun, astra-high, rayons fable-medium) · bloom (aucun, fixe, pulsé ; cumulable avec n'importe quel halo) · shader/texture (flat = couleur unie, astra-medium, astra-high, fable-medium, opus-high, opus-medium, opus-extra-high).
+Défaut : cube, rouge, aucun (particules), aucun (halo), aucun (bloom), flat. L'effet au clic viendra plus tard.
 
 Décisions : code en **JavaScript** (pas de TypeScript) ; `gemmes-demo/` ne contient **que la page « une gemme »** (la galerie reste dans `gemmes/`) ; les effets des variantes sont réécrits proprement, un par un, à partir de `gemmes/` et des sous-projets.
 
@@ -25,15 +25,16 @@ Décisions : code en **JavaScript** (pas de TypeScript) ; `gemmes-demo/` ne cont
 1. **Mise en place de `gemmes-demo/`** : projet Vite + Three.js (npm), page avec canvas + HUD HTML (une section repliable par catégorie, radios), seules les valeurs par défaut implémentées, terrain préparé pour les options futures (catalogue d'options + dispatchs par catégorie). Gemme en rotation légère, axe un peu décalé (valable pour toutes les formes).
 2. **Toutes les formes listées** : cube, sphère low poly, astra-medium, astra-high, fable-medium, opus-medium, opus-medium-bis, opus-extra-high. Un fichier par forme, importées dans la fonction de dispatch des formes ; les huit options deviennent sélectionnables dans le HUD (déclarées dans le JSON général). Le shader reste « flat » et la couleur rouge/vert/bleu/blanc pour l'instant ; les géométries sont reprises des variantes correspondantes (`gemmes/js/variants/` et sous-projets).
 3. **Particules** : astra-medium, fable-medium, opus-extra-high (+ « aucun »).
-4. **Halo** : astra-high, rayons fable-medium, bloom (+ « aucun »). Le bloom est un post-traitement global : l'`EffectComposer` n'est créé que si ce halo est choisi (réglages de départ : strength 0.7, radius 0.55, threshold 0.85, comme dans `gemmes/js/main.js`).
+4. **Halo** : astra-high, rayons fable-medium (+ « aucun »).
+4 bis. **Bloom** : catégorie dédiée, distincte du halo pour pouvoir se cumuler avec lui. Options : aucun (défaut), fixe, pulsé (la force oscille dans le temps ; seuil et rayon fixes). Post-traitement global : un `EffectComposer` (RenderPass + UnrealBloomPass + OutputPass) n'est créé que si une option autre que « aucun » est choisie. Réglages de départ : strength 0.7, radius 0.55, threshold 0.85, comme dans `gemmes/js/main.js`. Intensité et seuil seront réglables à l'étape 6. Même méthode que les étapes 3 à 5 (une implémentation par fichier, `params` en tête, code commenté, validation une par une).
 5. **Shader / texture** : astra-medium, astra-high, fable-medium, opus-high, opus-medium, opus-extra-high (+ « flat » déjà fait).
 
-   Méthode commune aux étapes 3, 4 et 5 :
+   Méthode commune aux étapes 3, 4, 4 bis et 5 :
    - **Chaque implémentation est traitée séparément**, l'une après l'autre. Elle devra s'appliquer à **n'importe quelle forme et n'importe quelle couleur** : avant d'écrire, on lit l'implémentation existante (dans `gemmes/js/variants/` et les sous-projets) et on identifie ce qui est lié à sa gemme d'origine (géométrie, taille, couleur rouge codée en dur, position, échelle des points) pour le **généraliser** (dimensions tirées de la forme courante, couleur reçue en paramètre, etc.).
    - **Validation une par une** : après chaque implémentation, on s'arrête et l'utilisateur valide avant de passer à la suivante, sauf s'il dit le contraire.
    - Code **commenté** (rôle de chaque fonction, du shader, des paramètres).
    - **Objet clé/valeur de paramètres en début de chaque fonction d'implémentation** (ex. `const params = { particleCount: 60, size: 0.05 }`, `haloSize`, intensités, vitesses…), avec un commentaire par paramètre. Ces valeurs initiales sont aussi déclarées de façon à être reprises à l'étape 6.
-6. **HUD des paramètres** : transformer tous ces paramètres en contrôles HUD pour les modifier dynamiquement (les objets clé/valeur des étapes 3 à 5 en sont la source).
+6. **HUD des paramètres** : transformer tous ces paramètres en contrôles HUD pour les modifier dynamiquement (les objets clé/valeur des étapes 3 à 5, dont le bloom — intensité, seuil, rayon — en sont la source).
 7. à définir par l'utilisateur.
 
 ## Notes

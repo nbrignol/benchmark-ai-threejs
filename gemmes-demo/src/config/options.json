@@ -8,8 +8,17 @@
       "distance": 4
     },
     "light": {
-      "ambient": { "intensity": 0.6 },
-      "directional": { "intensity": 2.5, "position": [2, 3, 4] }
+      "ambient": {
+        "intensity": 0.6
+      },
+      "directional": {
+        "intensity": 2.5,
+        "position": [
+          2,
+          3,
+          4
+        ]
+      }
     }
   },
   "palette": {
@@ -112,6 +121,28 @@
         {
           "id": "astra-high",
           "label": "Deux disques lumineux (astra high)"
+        },
+        {
+          "id": "fable-medium",
+          "label": "Rayons tournants (fable medium)"
+        }
+      ]
+    },
+    "bloom": {
+      "label": "Bloom",
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "Aucun"
+        },
+        {
+          "id": "fixed",
+          "label": "Fixe"
+        },
+        {
+          "id": "pulsed",
+          "label": "Pulsé"
         }
       ]
     },
